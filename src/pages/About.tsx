@@ -9,7 +9,6 @@ import {
   Sparkles,
   Award,
   Quote,
-  Menu,
 } from 'lucide-react'
 
 const pillars = [
