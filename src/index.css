@@ -1,0 +1,154 @@
+
+@import "tailwindcss";
+
+:root {
+  --iyc-teal: #008F8C;
+  --iyc-deep-teal: #173B3A;
+  --iyc-gold: #F0A000;
+  --iyc-orange: #F07800;
+  --iyc-flame: #E84020;
+
+  --iyc-background: #F7F8F5;
+  --iyc-white: #FFFFFF;
+  --iyc-text: #263735;
+  --iyc-muted: #596563;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+body {
+  margin: 0;
+  background: var(--iyc-background);
+  color: var(--iyc-text);
+  font-family: 'Lora', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+}
+
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--iyc-teal);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =================================
+   IYC ABOUT PAGE EFFECTS
+================================= */
+
+@keyframes iyc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iyc-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes iyc-gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.about-fade-up {
+  animation: iyc-fade-up 0.8s ease both;
+}
+
+.about-float {
+  animation: iyc-float 6s ease-in-out infinite;
+}
+
+.about-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(23, 59, 58, 0.10);
+  border-color: rgba(0, 143, 140, 0.35);
+}
+
+.about-image {
+  transition: transform 0.6s ease;
+}
+
+.about-image:hover {
+  transform: scale(1.035);
+}
+
+.about-accent {
+  background-size: 200% 200%;
+  animation: iyc-gradient 8s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-fade-up,
+  .about-float,
+  .about-accent {
+    animation: none;
+  }
+
+  .about-card,
+  .about-image {
+    transition: none;
+  }
+}
+/* Show hand cursor on all clickable elements */
+button,
+a,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
