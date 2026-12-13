@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import Footer from '../components/Footer'
 import {
   ArrowLeft,
   ArrowRight,
@@ -420,28 +421,7 @@ function EventDetails() {
         )}
       </main>
 
-      {/* FOOTER */}
-      <footer className="mt-10 bg-[#102E2D] px-6 py-10 text-white">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 sm:flex-row sm:items-center">
-          <div>
-            <p className="font-semibold">Ignite Youth Community</p>
-            <p className="mt-2 text-xs text-white/45">
-              Igniting Potential. Inspiring Change. Building Tomorrow.
-            </p>
-          </div>
-
-          <Link
-            to="/events"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#F0A000] hover:text-white"
-          >
-            Explore More Events <ArrowRight size={15} />
-          </Link>
-        </div>
-
-        <p className="mx-auto mt-8 max-w-6xl border-t border-white/10 pt-5 text-center text-[10px] text-white/30">
-          © {new Date().getFullYear()} Ignite Youth Community. All rights reserved.
-        </p>
-      </footer>
+              <Footer />
     </div>
   )
 }

@@ -1,0 +1,13 @@
+
+{
+  "nodeModulesDir": "auto",
+  "imports": {
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2"
+  },
+"lint": {
+  "include": ["."],
+  "rules": {
+    "exclude": ["no-import-prefix"]
+  }
+}
+}

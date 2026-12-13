@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Footer from '../components/Footer'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -431,30 +432,7 @@ function Wings() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[#173B3A]/10 bg-white px-5 py-10 lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div className="flex items-center gap-3">
-            <img src="/images/iyc-logo.webp" alt="IYC" className="h-11 w-11 object-contain" />
-            <div>
-              <p className="font-bold">Ignite Youth Community</p>
-              <p className="text-xs text-[#7B8984]">Learn. Lead. Innovate. Serve.</p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-5 text-xs font-medium text-[#596563]">
-            <Link to="/" className="hover:text-[#008F8C]">Home</Link>
-            <Link to="/about" className="hover:text-[#008F8C]">About</Link>
-            <Link to="/wings" className="hover:text-[#008F8C]">Wings</Link>
-            <Link to="/projects" className="hover:text-[#008F8C]">Projects</Link>
-            <Link to="/events" className="hover:text-[#008F8C]">Events</Link>
-          </div>
-        </div>
-
-        <div className="mx-auto mt-8 max-w-7xl border-t border-[#173B3A]/10 pt-6 text-center text-xs text-[#7B8984]">
-          © 2026 Ignite Youth Community · A unit of SRESHTA Foundation.
-        </div>
-      </footer>
+              <Footer />
     </div>
   )
 }

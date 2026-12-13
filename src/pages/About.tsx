@@ -1,4 +1,8 @@
 
+import AnimatedSection from '../components/AnimatedSection'
+import AnimatedCard from '../components/AnimatedCard'
+import Footer from '../components/Footer'
+import Header from '../components/Header'
 import {
   ArrowRight,
   GraduationCap,
@@ -10,6 +14,7 @@ import {
   Award,
   Quote,
 } from 'lucide-react'
+
 
 const pillars = [
   {
@@ -50,48 +55,9 @@ function About() {
   return (
     <div className="min-h-screen overflow-hidden bg-[#F7F8F5] text-[#263735]">
 
-      {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-[#173B3A]/10 bg-[#F7F8F5]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
-          <a href="/" className="group flex items-center gap-3">
-            <img
-              src="/images/iyc-logo.webp"
-              alt="IYC Logo"
-              className="h-12 w-12 object-contain transition duration-300 group-hover:scale-105"
-            />
-            <div>
-              <p className="font-semibold tracking-tight text-[#173B3A]">
-                Ignite Youth Community
-              </p>
-              <p className="mt-0.5 text-[9px] font-bold tracking-[2px] text-[#008F8C]">
-                LEARN • LEAD • INNOVATE • SERVE
-              </p>
-            </div>
-          </a>
+      <Header />
 
-          <nav className="hidden items-center gap-8 text-[13px] font-semibold md:flex">
-            <a href="/" className="text-[#596563] transition hover:text-[#008F8C]">Home</a>
-            <a href="/about" className="relative text-[#008F8C]">
-              About
-              <span className="absolute -bottom-2 left-0 h-[2px] w-full rounded-full bg-[#008F8C]" />
-            </a>
-            <a href="/projects" className="text-[#596563] transition hover:text-[#008F8C]">Projects</a>
-            <a href="/events" className="text-[#596563] transition hover:text-[#008F8C]">Events</a>
-            <a
-              href="/membership"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#008F8C] px-6 py-3 text-white shadow-md shadow-[#008F8C]/15 transition duration-300 hover:-translate-y-0.5 hover:bg-[#173B3A]"
-            >
-              Join IYC <ArrowRight size={15} className="transition group-hover:translate-x-1" />
-            </a>
-          </nav>
-
-          <a href="/membership" className="rounded-full bg-[#008F8C] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#173B3A] md:hidden">
-            Join IYC
-          </a>
-        </div>
-      </header>
-
-      <main>
+      <main className="pt-[76px]">
 
         {/* HERO */}
         <section className="relative isolate overflow-hidden px-6 pb-16 pt-16 md:pb-20 md:pt-20">
@@ -99,7 +65,7 @@ function About() {
           <div className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[600px] w-[600px] rounded-full bg-[#008F8C]/10 blur-[110px]" />
           <div className="pointer-events-none absolute -bottom-48 left-0 -z-10 h-[500px] w-[500px] rounded-full bg-[#F0A000]/10 blur-[110px]" />
 
-          <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
+          <AnimatedSection className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
 
             <div className="relative z-10">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#008F8C]/20 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[2.5px] text-[#008F8C] shadow-sm">
@@ -194,7 +160,7 @@ function About() {
               </div>
             </div>
 
-          </div>
+          </AnimatedSection>
         </section>
 
         {/* IDENTITY */}
@@ -202,7 +168,7 @@ function About() {
           <div className="pointer-events-none absolute -right-20 -top-32 h-72 w-72 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-10 -top-20 h-52 w-52 rounded-full border border-white/10" />
 
-          <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <AnimatedSection className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[3px] text-[#F0A000]">
                 Our Identity
@@ -216,14 +182,14 @@ function About() {
               A youth community built around knowledge, leadership,
               innovation and meaningful opportunities for the next generation.
             </p>
-          </div>
+          </AnimatedSection>
         </section>
 
         {/* LEADERSHIP */}
         <section id="leadership" className="scroll-mt-24 px-6 py-16 md:py-20">
           <div className="mx-auto max-w-7xl">
 
-            <div className="mb-9 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <AnimatedSection className="mb-9 flex flex-col justify-between gap-8 md:flex-row md:items-end">
               <div className="max-w-3xl">
                 <div className="flex items-center gap-3">
                   <span className="h-[2px] w-8 bg-[#F0A000]" />
@@ -243,10 +209,11 @@ function About() {
                 Meet the people guiding the journey of IYC and
                 SRESHTA Foundation.
               </p>
-            </div>
+            </AnimatedSection>
 
             {/* PRESIDENT */}
-            <article className="relative overflow-hidden rounded-[2rem] border border-[#008F8C]/10 bg-white p-5 shadow-[0_15px_45px_rgba(23,59,58,0.045)] md:p-7 lg:p-8">
+            <AnimatedSection>
+  <article className="relative overflow-hidden rounded-[2rem] border border-[#008F8C]/10 bg-white p-5 shadow-[0_15px_45px_rgba(23,59,58,0.045)] md:p-7 lg:p-8">
               <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-[#008F8C]/5 blur-3xl" />
 
               <div className="relative grid items-center lg:gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
@@ -366,7 +333,8 @@ function About() {
                   </div>
                 </div>
               </div>
-            </article>
+              </article>
+            </AnimatedSection>
 
             {/* LEADERSHIP DIVIDER */}
             <div className="my-8 flex items-center gap-5">
@@ -378,7 +346,8 @@ function About() {
             </div>
 
             {/* FOUNDER */}
-            <article className="relative overflow-hidden rounded-[2rem] border border-[#F0A000]/15 bg-[#FFFCF6] p-5 shadow-[0_15px_55px_rgba(120,85,30,0.045)] md:p-7 lg:p-8">
+            <AnimatedSection delay={0.15}>
+  <article className="relative overflow-hidden rounded-[2rem] border border-[#F0A000]/15 bg-[#FFFCF6] p-5 shadow-[0_15px_55px_rgba(120,85,30,0.045)] md:p-7 lg:p-8">
               <div className="pointer-events-none absolute -left-28 -bottom-28 h-80 w-80 rounded-full bg-[#F0A000]/10 blur-3xl" />
 
               <div className="relative grid items-center lg:gap-8 lg:grid-cols-[1.18fr_0.82fr] lg:gap-10">
@@ -513,7 +482,8 @@ function About() {
                   <div className="absolute -bottom-4 -left-4 h-20 w-20 rounded-full border border-[#008F8C]/40" />
                 </div>
               </div>
-            </article>
+              </article>
+            </AnimatedSection>
           </div>
         </section>
 
@@ -545,14 +515,15 @@ function About() {
             </div>
 
             <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {pillars.map((pillar) => {
+              {pillars.map((pillar, index) => {
                 const Icon = pillar.icon
 
                 return (
-                  <div
-                    key={pillar.title}
-                    className="group relative overflow-hidden rounded-3xl border border-[#173B3A]/10 bg-[#F7F8F5] p-7 transition duration-300 hover:-translate-y-2 hover:border-transparent hover:bg-white hover:shadow-[0_20px_45px_rgba(23,59,58,0.10)]"
-                  >
+<AnimatedCard
+  key={pillar.title}
+  delay={index * 0.12}
+  className="group relative overflow-hidden rounded-3xl border border-[#173B3A]/10 bg-[#F7F8F5] p-7 transition duration-300 hover:-translate-y-2 hover:border-transparent hover:bg-white hover:shadow-[0_20px_45px_rgba(23,59,58,0.10)]"
+>
                     <div
                       className="absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5"
                       style={{ backgroundColor: pillar.color }}
@@ -594,7 +565,7 @@ function About() {
                         {pillar.number}
                       </span>
                     </div>
-                  </div>
+                  </AnimatedCard>
                 )
               })}
             </div>
@@ -609,7 +580,7 @@ function About() {
           <div className="pointer-events-none absolute -bottom-40 -right-20 -z-10 h-96 w-96 rounded-full bg-[#F07800]/20 blur-[100px]" />
           <div className="pointer-events-none absolute right-1/4 top-0 -z-10 h-72 w-72 rounded-full bg-[#008F8C]/20 blur-[100px]" />
 
-          <div className="relative mx-auto max-w-3xl">
+          <AnimatedSection className="relative mx-auto max-w-3xl">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#F0A000]/30 bg-white/5 text-[#F0A000]">
               <Sparkles size={28} />
             </div>
@@ -642,55 +613,11 @@ function About() {
             <p className="mt-6 text-[10px] font-semibold uppercase tracking-[2px] text-white/35">
               Learn · Lead · Innovate · Serve
             </p>
-          </div>
+          </AnimatedSection>
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="bg-[#102E2D] px-6 py-12 text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-end">
-          <div>
-            <a href="/" className="group flex items-center gap-3">
-              <img
-                src="/images/iyc-logo.webp"
-                alt="IYC Logo"
-                className="h-14 w-14 object-contain transition group-hover:scale-105"
-              />
-              <div>
-                <p className="font-semibold">Ignite Youth Community</p>
-                <p className="mt-1 text-[9px] font-bold tracking-[2px] text-white/45">
-                  LEARN • LEAD • INNOVATE • SERVE
-                </p>
-              </div>
-            </a>
-
-            <p className="mt-5 max-w-md text-sm leading-7 text-white/50">
-              Igniting Potential. Inspiring Change. Building Tomorrow.
-              A unit of SRESHTA Foundation.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-5 md:items-end">
-            <div className="flex flex-wrap gap-6 text-[13px] font-medium text-white/65">
-              <a href="/" className="transition hover:text-[#F0A000]">Home</a>
-              <a href="/about" className="transition hover:text-[#F0A000]">About</a>
-              <a href="/projects" className="transition hover:text-[#F0A000]">Projects</a>
-              <a href="/events" className="transition hover:text-[#F0A000]">Events</a>
-              <a href="/membership" className="transition hover:text-[#F0A000]">Join IYC</a>
-            </div>
-
-            <p className="text-xs text-white/35">
-              © {new Date().getFullYear()} Ignite Youth Community. All rights reserved.
-            </p>
-          </div>
-        </div>
-
-        <div className="mx-auto mt-7 max-w-7xl border-t border-white/10 pt-5">
-          <p className="text-center text-[10px] tracking-wider text-white/30">
-            IGNITING POTENTIAL. INSPIRING CHANGE. BUILDING TOMORROW.
-          </p>
-        </div>
-      </footer>
+            <Footer />
     </div>
   )
 }

@@ -1,8 +1,6 @@
 
 import {
   ArrowRight,
-  Menu,
-  X,
   Users,
   Lightbulb,
   GraduationCap,
@@ -11,10 +9,12 @@ import {
   Target,
   Sparkles,
   Camera,
-  Video,
-  Mail,
 } from 'lucide-react'
 import { useState } from 'react'
+import AnimatedSection from '../components/AnimatedSection'
+import AnimatedCard from '../components/AnimatedCard'
+import Footer from '../components/Footer'
+import Header from '../components/Header'
 
 const focusAreas = [
   {
@@ -51,17 +51,8 @@ const focusAreas = [
   },
 ]
 
-const navigation = [
-  ['Home', './home'],
-  ['About', './about'],
-  ['Initiatives', './initiatives'],
-  ['Projects', './projects'],
-  ['Events', './events'],
-  ['Contact', './contact'],
-]
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const [mousePosition, setMousePosition] = useState({
     x: -1000,
     y: -1000,
@@ -70,81 +61,9 @@ function App() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#263735]">
 
-      {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-[#173B3A]/10 bg-white/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-5 sm:py-3 lg:px-8">
+      <Header />
 
-          <a href="#home" className="flex items-center gap-3">
-            <img
-              src="/images/iyc-logo.webp"
-              alt="Ignite Youth Community"
-              className="h-11 w-auto object-contain sm:h-14"
-            />
-
-            <div>
-              <p className="text-base font-black leading-tight tracking-tight sm:text-lg text-[#173B3A]">
-                IGNITE <span className="text-[#008F8C]">YOUTH</span>
-              </p>
-              <p className="mt-1 text-[9px] font-bold tracking-[2px] sm:text-[10px] sm:tracking-[3px] text-[#596563]">
-                COMMUNITY
-              </p>
-            </div>
-          </a>
-
-          <nav className="hidden items-center gap-8 lg:flex">
-            {navigation.map(([name, link]) => (
-              <a
-                key={name}
-                href={link}
-                className="text-sm font-semibold text-[#596563] transition-colors duration-200 hover:text-[#008F8C]"
-              >
-                {name}
-              </a>
-            ))}
-          </nav>
-
-          <a
-            href="#contact"
-            className="hidden items-center rounded-full bg-[#008F8C] px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#007B78] hover:shadow-lg lg:inline-flex"
-          >
-            Join IYC <ArrowRight size={16} className="ml-2" />
-          </a>
-
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-xl p-2 text-[#173B3A] transition hover:bg-[#E5F4F2] lg:hidden"
-            aria-label="Toggle navigation"
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X size={25} /> : <Menu size={25} />}
-          </button>
-        </div>
-
-        {menuOpen && (
-          <nav className="border-t border-[#173B3A]/10 bg-white px-6 py-5 shadow-lg lg:hidden">
-            {navigation.map(([name, link]) => (
-              <a
-                key={name}
-                href={link}
-                onClick={() => setMenuOpen(false)}
-                className="block border-b border-slate-100 py-3 font-semibold text-[#173B3A] transition hover:text-[#008F8C]"
-              >
-                {name}
-              </a>
-            ))}
-
-            <a
-              href="#contact"
-              onClick={() => setMenuOpen(false)}
-              className="mt-5 flex items-center justify-center rounded-full bg-[#008F8C] px-5 py-3 font-bold text-white"
-            >
-              Join IYC <ArrowRight size={17} className="ml-2" />
-            </a>
-          </nav>
-        )}
-      </header>
-
-      <main>
+      <main className="pt-[74px]">
 
         {/* HERO */}
         <section
@@ -182,7 +101,7 @@ function App() {
           <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-5 py-9 sm:gap-10 sm:px-6 sm:py-16 md:grid-cols-[1.15fr_0.85fr] md:gap-8 md:py-24 lg:px-8 lg:py-28">
 
             {/* LEFT COLUMN: HERO TEXT */}
-            <div className="relative z-10">
+            <AnimatedSection className="relative z-10" delay={0.1}>
 
               <div className="mb-6 inline-flex max-w-full flex-wrap items-center gap-2 sm:mb-8 sm:gap-3 rounded-full border border-[#008F8C]/15 bg-white/80 px-4 py-2.5 shadow-sm">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#F07800]" />
@@ -240,10 +159,13 @@ function App() {
                 <span className="text-[#F07800]">•</span>
                 <span>SERVE</span>
               </div>
-            </div>
+            </AnimatedSection>
 
             {/* RIGHT COLUMN: LOGO VISUAL */}
-            <div className="relative hidden min-h-[275px] items-center justify-center sm:min-h-[340px] md:flex md:min-h-[490px]">
+            <AnimatedSection
+  className="relative hidden min-h-[275px] items-center justify-center sm:min-h-[340px] md:flex md:min-h-[490px]"
+  delay={0.25}
+>
 
               {/* Outer circle */}
               <div className="absolute h-[235px] w-[235px] rounded-full border sm:h-[290px] sm:w-[290px] border-[#008F8C]/20 sm:h-[370px] sm:w-[370px] lg:h-[430px] lg:w-[430px]" />
@@ -287,7 +209,7 @@ function App() {
 
               <div className="absolute left-10 top-12 h-3 w-3 rounded-full bg-[#E84020]/70" />
 
-            </div>
+            </AnimatedSection>
           </div>
         </section>
 
@@ -296,7 +218,7 @@ function App() {
           id="about"
           className="scroll-mt-24 bg-white px-4 py-10 sm:px-6 sm:py-20 md:py-24"
         >
-          <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+          <AnimatedSection className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-[1.05fr_0.95fr] lg:gap-20">
 
             {/* About content */}
             <div>
@@ -338,7 +260,10 @@ function App() {
               <div className="grid grid-cols-2 gap-3 sm:gap-5">
 
                 {/* Mission */}
-                <div className="group rounded-3xl border border-[#008F8C]/10 bg-[#E5F4F2] p-4 transition-all duration-300 hover:shadow-lg sm:p-7">
+                <AnimatedCard
+  className="group rounded-3xl border border-[#008F8C]/10 bg-[#E5F4F2] p-4 transition-all duration-300 hover:shadow-lg sm:p-7"
+  delay={0.1}
+>
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white">
                     <Target size={25} className="text-[#008F8C]" />
                   </div>
@@ -352,10 +277,13 @@ function App() {
                   </p>
 
                   <div className="mt-6 h-1 w-9 rounded-full bg-[#008F8C] transition-all duration-300 group-hover:w-16" />
-                </div>
+                </AnimatedCard>
 
                 {/* Vision */}
-                <div className="group mt-0 rounded-3xl border border-[#F0A000]/15 sm:mt-10 bg-[#FFF4D9] p-5 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:mt-14 sm:p-7">
+                <AnimatedCard
+  className="group mt-0 rounded-3xl border border-[#F0A000]/15 sm:mt-10 bg-[#FFF4D9] p-5 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:mt-14 sm:p-7"
+  delay={0.2}
+>
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white">
                     <Globe2 size={25} className="text-[#B87900]" />
                   </div>
@@ -369,13 +297,13 @@ function App() {
                   </p>
 
                   <div className="mt-6 h-1 w-9 rounded-full bg-[#F0A000] transition-all duration-300 group-hover:w-16" />
-                </div>
+                </AnimatedCard>
 
               </div>
 
               <div className="pointer-events-none absolute -bottom-5 -left-5 -z-10 h-24 w-24 rounded-full bg-[#E5F4F2]" />
             </div>
-          </div>
+          </AnimatedSection>
         </section>
 
         
@@ -387,7 +315,7 @@ function App() {
           <div className="mx-auto max-w-7xl">
 
             {/* Section heading */}
-            <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
+            <AnimatedSection className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
               <p className="text-xs font-bold uppercase tracking-[3px] text-[#008F8C]">
                 Our Foundation
               </p>
@@ -403,18 +331,19 @@ function App() {
                 Four guiding values that empower young people to discover
                 their potential, develop leadership and create meaningful change.
               </p>
-            </div>
+            </AnimatedSection>
 
             {/* Pillar cards */}
             <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {focusAreas.map((area) => {
+              {focusAreas.map((area, index) => {
                 const Icon = area.icon
 
                 return (
-                  <div
-                    key={area.title}
-                    className="group relative flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#173B3A]/5 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7 transition-all duration-300 hover:shadow-xl sm:p-7 md:p-8"
-                  >
+<AnimatedCard
+  key={area.title}
+  className="group relative flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#173B3A]/5 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7 transition-all duration-300 hover:shadow-xl sm:p-7 md:p-8"
+  delay={index * 0.12}
+>
                     {/* Number */}
                     <span className="absolute right-7 top-7 text-sm font-semibold tracking-widest text-[#C5D0CB]">
                       {area.number}
@@ -449,7 +378,7 @@ function App() {
                         style={{ backgroundColor: area.color }}
                       />
                     </div>
-                  </div>
+                  </AnimatedCard>
                 )
               })}
             </div>
@@ -503,7 +432,9 @@ function App() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3">
 
               {/* Learning */}
-              <div className="group relative overflow-hidden rounded-2xl border border-[#008F8C]/15 bg-[#F7FBFA] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#008F8C]/35 hover:shadow-lg sm:rounded-3xl sm:p-7">
+              <AnimatedCard
+              className="group relative overflow-hidden rounded-2xl border border-[#008F8C]/15 bg-[#F7FBFA] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#008F8C]/35 hover:shadow-lg sm:rounded-3xl sm:p-7"
+              delay={0}>
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E1F1EE] text-[#008F8C]">
                     <GraduationCap size={25} strokeWidth={1.7} />
@@ -515,10 +446,13 @@ function App() {
                 <p className="mt-3 text-sm leading-7 text-[#596563]">
                   Encouraging knowledge, creativity and continuous learning through educational opportunities and meaningful experiences.
                 </p>
-              </div>
+              </AnimatedCard>
 
               {/* Leadership */}
-              <div className="group relative overflow-hidden rounded-2xl border border-[#F0A000]/20 bg-[#FFFCF5] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#F0A000]/40 hover:shadow-lg sm:rounded-3xl sm:p-7">
+              <AnimatedCard
+  className="group relative overflow-hidden rounded-2xl border border-[#F0A000]/20 bg-[#FFFCF5] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#F0A000]/40 hover:shadow-lg sm:rounded-3xl sm:p-7"
+  delay={0.12}
+>
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF2D6] text-[#B87900]">
                     <Users size={25} strokeWidth={1.7} />
@@ -530,10 +464,13 @@ function App() {
                 <p className="mt-3 text-sm leading-7 text-[#596563]">
                   Building confidence, responsibility and teamwork by empowering young people to take initiative and lead.
                 </p>
-              </div>
+              </AnimatedCard>
 
               {/* Community */}
-              <div className="group relative overflow-hidden rounded-2xl border border-[#E84020]/15 bg-[#FFFAF8] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#E84020]/35 hover:shadow-lg sm:rounded-3xl sm:p-7 sm:col-span-2 md:col-span-1">
+              <AnimatedCard
+  className="group relative overflow-hidden rounded-2xl border border-[#E84020]/15 bg-[#FFFAF8] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#E84020]/35 hover:shadow-lg sm:rounded-3xl sm:p-7 sm:col-span-2 md:col-span-1"
+  delay={0.24}
+>
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FCEBE7] text-[#E84020]">
                     <HeartHandshake size={25} strokeWidth={1.7} />
@@ -545,7 +482,7 @@ function App() {
                 <p className="mt-3 text-sm leading-7 text-[#596563]">
                   Inspiring social responsibility, collaboration and meaningful contributions to communities.
                 </p>
-              </div>
+              </AnimatedCard>
 
             </div>
           </div>
@@ -601,7 +538,7 @@ function App() {
                   </p>
 
                   <a
-                    href="#contact"
+                    href="/membership"
                     className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#173B3A] transition hover:bg-[#F0A000]"
                   >
                     Get Involved
@@ -652,14 +589,15 @@ function App() {
                   color: '#E84020',
                   bg: '#FCEBE7',
                 },
-              ].map((event) => {
+              ].map((event, index) => { 
                 const Icon = event.icon
 
                 return (
-                  <div
-                    key={event.title}
-                    className="rounded-2xl border border-[#173B3A]/10 bg-white p-4 transition-all duration-300 hover:shadow-lg sm:p-6"
-                  >
+<AnimatedCard
+  key={event.title}
+  className="rounded-2xl border border-[#173B3A]/10 bg-white p-4 transition-all duration-300 hover:shadow-lg sm:p-6"
+  delay={index * 0.12}
+>
                     <div
                       className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl sm:mb-5 sm:h-12 sm:w-12"
                       style={{ backgroundColor: event.bg, color: event.color }}
@@ -674,7 +612,7 @@ function App() {
                     <p className="mt-2 text-sm leading-7 text-[#596563]">
                       {event.description}
                     </p>
-                  </div>
+                  </AnimatedCard>
                 )
               })}
             </div>
@@ -735,99 +673,7 @@ function App() {
           </div>
         </section>
 
-        {/* FOOTER */}
-        <footer className="bg-[#F7F8F5] px-4 pb-4 pt-7 sm:px-6 sm:pb-5 sm:pt-9">
-          <div className="mx-auto max-w-7xl">
-
-            <div className="grid gap-6 border-b border-[#173B3A]/10 pb-6 sm:grid-cols-2 sm:gap-8 sm:pb-7 md:grid-cols-[1.4fr_0.8fr_0.8fr]">
-
-              {/* Brand */}
-              <div>
-                <div className="flex items-center gap-3">
-                  <img
-                    src="/images/iyc-logo.webp"
-                    alt="Ignite Youth Community"
-                    className="h-12 w-12 object-contain"
-                  />
-
-                  <div>
-                    <h3 className="font-normal text-base leading-snug text-[#173B3A] sm:text-2xl">
-                      Ignite Youth Community
-                    </h3>
-                    <p className="mt-1 text-xs text-[#596563]">
-                      A Unit of Sreshta Foundation
-                    </p>
-                  </div>
-                </div>
-
-                <p className="mt-3 max-w-sm text-xs leading-6 text-[#596563]">
-                  Igniting Potential. Inspiring Change. Building Tomorrow.
-                  Empowering young minds to learn, lead, innovate and serve.
-                </p>
-              </div>
-
-              {/* Quick links */}
-              <div>
-                <h4 className="mb-3 text-sm font-bold text-[#173B3A]">
-                  Quick Links
-                </h4>
-
-                <div className="flex flex-col gap-2 text-sm text-[#596563]">
-                  <a href="#home" className="transition hover:text-[#008F8C]">Home</a>
-                  <a href="#about" className="transition hover:text-[#008F8C]">About Us</a>
-                  <a href="#initiatives" className="transition hover:text-[#008F8C]">Our Pillars</a>
-                  <a href="#projects" className="transition hover:text-[#008F8C]">Projects</a>
-                  <a href="#events" className="transition hover:text-[#008F8C]">Events</a>
-                </div>
-              </div>
-
-              {/* Connect */}
-              <div>
-                <h4 className="mb-3 text-sm font-bold text-[#173B3A]">
-                  Connect With Us
-                </h4>
-
-                <div className="flex flex-col gap-2.5 text-sm text-[#596563]">
-                  <a
-                    href="mailto:igniteyouthcommunitysf@gmail.com"
-                    className="flex items-center gap-3 transition hover:text-[#008F8C]"
-                  >
-                    <Mail size={17} />
-                    Email Us
-                  </a>
-
-                  <a
-                    href="https://www.instagram.com/igniteyouthcommunity/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-3 transition hover:text-[#008F8C]"
-                  >
-                    <Camera size={17} />
-                    Instagram
-                  </a>
-
-                  <a
-                    href="https://www.youtube.com/@igniteyouthcommunity-2026"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-3 transition hover:text-[#008F8C]"
-                  >
-                    <Video size={17} />
-                    YouTube
-                  </a>
-                </div>
-              </div>
-
-            </div>
-
-            <div className="flex flex-col justify-between gap-2 pt-4 text-[11px] text-[#596563] sm:flex-row">
-              <p>© {new Date().getFullYear()} Ignite Youth Community. All rights reserved.</p>
-              <p>Learn • Lead • Innovate • Serve</p>
-            </div>
-
-          </div>
-        
-        </footer>
+                <Footer />
       </main>
     </div>
   )
