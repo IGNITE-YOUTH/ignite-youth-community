@@ -1,5 +1,5 @@
 
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom'
 import { LoadingProvider } from './context/LoadingContext'
 import { useGlobalLoading } from './context/LoadingContext'
@@ -122,9 +122,38 @@ function ComingSoon({ title }: { title: string }) {
   )
 }
 
+
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useLayoutEffect(() => {
+    // Disable browser's automatic scroll restoration
+    window.history.scrollRestoration = 'manual'
+
+    const scrollToTop = () => {
+      window.scrollTo(0, 0)
+    }
+
+    scrollToTop()
+
+    // Handle browser refresh and page restoration
+    window.addEventListener('pageshow', scrollToTop)
+
+    return () => {
+      window.removeEventListener('pageshow', scrollToTop)
+    }
+  }, [pathname])
+
+  return null
+}
+
+
+
 function AppRoutes() {
   return (
 <>
+  <ScrollToTop />
   <PageTitle />
   <NavigationLoader />
 
