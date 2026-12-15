@@ -1,12 +1,24 @@
-﻿const translation = {
+const translation = {
+  tagline: "सोलों • लिड खालाम • सोलोंहोनाय • सेवा खालाम",
+  closeMenu: "मेनुखौ बन्द खालाम",
+  openMenu: "मेनुखौ खेव",
+  languageCount: "२२ भारतारि राव + इंग्लिश",
+  clearSearch: "नागिरनिखौ बोखार",
+  
+  
   home: 'घर',
+  about: 'जोंनि सोमोन्दै',
+  projects: 'प्रकल्पफोर',
   wings: 'जोंनि विंगफोर',
+  events: 'अनजिमाफोर',
   gallery: 'ग्यालारि',
-  join: 'IYC आव ज\'ग हो',
-  chooseLanguage: 'नोंथांनि राव सायख',
+  contact: 'सम्पर्क',
+  join: "IYC आव ज'ग हो",
+  chooseLanguage: 'नोंथांनि रावखौ सायख',
   searchLanguages: 'राव नागिर...',
   noLanguagesFound: 'जेबो राव मोनाखै।',
   languageLabel: 'वेबसाइटनि राव सायख',
+
   homepage: {
   hero: {
     unit: 'Sreshta Foundation नि मोनसे Unit',

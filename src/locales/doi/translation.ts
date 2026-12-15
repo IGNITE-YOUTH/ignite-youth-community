@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "सिक्खो • अगुवाई करो • नमें सोचो • सेवा करो",
+  closeMenu: "मेनू बंद करो",
+  openMenu: "मेनू खोलो",
+  languageCount: "२२ भारतीय भाशां + अंग्रेजी",
+  clearSearch: "खोज मिटाओ",
   home: 'घर',
   wings: 'साढ़ियां विंगां',
   gallery: 'गैलरी',
@@ -7,6 +12,10 @@
   searchLanguages: 'भाशा खोजो...',
   noLanguagesFound: 'कोई भाशा नेईं लब्भी।',
   languageLabel: 'वेबसाइट दी भाशा चुनो',
+  about: "साढ़े बारे",
+  projects: "परियोजनां",
+  events: "कार्यक्रम",
+  contact: "संपर्क",
   homepage: {
   hero: {
     unit: 'श्रेष्ठा फाउंडेशन दा इक इकाई',

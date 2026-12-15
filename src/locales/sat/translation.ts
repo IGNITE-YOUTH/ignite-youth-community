@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "चेतेत् • अगुय मे • नावा उयहार मे • सेवा मे",
+  closeMenu: "मेनू बोंदो मे",
+  openMenu: "मेनू झिज मे",
+  languageCount: "२२ भारत रेयाक् भाषा + इंग्लिश",
+  clearSearch: "ञाम ओचोक् मे",
   home: 'मुख्य पान',
   about: 'आलेयाक् बाबोत्',
   projects: 'परियोजना',

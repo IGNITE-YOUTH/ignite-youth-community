@@ -1,4 +1,13 @@
 ﻿const translation = {
+  tagline: "सीखू • नेतृत्व करू • नवाचार करू • सेवा करू",
+  closeMenu: "मेनू बन्न करू",
+  openMenu: "मेनू खोलू",
+  languageCount: "२२ भारतीय भाषा + अंग्रेजी",
+  clearSearch: "खोज मेटाउ",
+  about: "हमर बारे मे",
+  projects: "परियोजनासभ",
+  events: "कार्यक्रम",
+  contact: "संपर्क करू",
   home: 'मुखपृष्ठ',
   wings: 'हमर विभाग',
   gallery: 'चित्र दीर्घा',

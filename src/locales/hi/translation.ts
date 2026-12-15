@@ -1,5 +1,10 @@
 ﻿
 const translation = {
+  tagline: "सीखें • नेतृत्व करें • नवाचार करें • सेवा करें",
+  closeMenu: "मेनू बंद करें",
+  openMenu: "मेनू खोलें",
+  languageCount: "२२ भारतीय भाषाएँ + अंग्रेज़ी",
+  clearSearch: "खोज मिटाएँ",
   home: 'होम',
   about: 'हमारे बारे में',
   projects: 'परियोजनाएँ',

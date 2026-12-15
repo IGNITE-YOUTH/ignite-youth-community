@@ -172,7 +172,7 @@ function LanguageSelector({ mobile = false }: { mobile?: boolean }) {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={t('searchLanguages')}
-                aria-label="Search languages"
+                aria-label={t('searchLanguages')}
                 className="w-full bg-transparent text-sm text-[#173B3A] outline-none placeholder:text-[#9AA5A2]"
               />
 
@@ -180,7 +180,7 @@ function LanguageSelector({ mobile = false }: { mobile?: boolean }) {
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  aria-label="Clear search"
+                  aria-label={t('clearSearch')}
                   className="text-[#82908D] transition hover:text-[#008F8C]"
                 >
                   <X size={15} />
@@ -230,7 +230,7 @@ function LanguageSelector({ mobile = false }: { mobile?: boolean }) {
 
           <div className="border-t border-[#173B3A]/[0.08] bg-[#F7F8F5] px-4 py-2.5">
             <p className="text-center text-[10px] font-medium tracking-wide text-[#82908D]">
-              22 INDIAN LANGUAGES + ENGLISH
+              {t('languageCount')}
             </p>
           </div>
         </div>
@@ -266,7 +266,7 @@ function Header() {
               Ignite Youth Community
             </p>
             <p className="mt-0.5 whitespace-nowrap text-[9px] font-bold tracking-[2px] text-[#008F8C]">
-              LEARN • LEAD • INNOVATE • SERVE
+              {t('tagline')}
             </p>
           </div>
         </Link>
@@ -308,7 +308,7 @@ function Header() {
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#173B3A]/10 text-[#173B3A] transition hover:border-[#008F8C]/40 hover:text-[#008F8C] md:hidden"
-          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={mobileMenuOpen ? t('closeMenu') : t('openMenu')}
           aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}

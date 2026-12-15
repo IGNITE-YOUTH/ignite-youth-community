@@ -1,4 +1,13 @@
 ﻿const translation = {
+  tagline: "शिकात • फुडारपण करात • नवेपण हाडात • सेवा करात",
+  closeMenu: "मेनू बंद करात",
+  openMenu: "मेनू उगडात",
+  languageCount: "२२ भारतीय भासो + इंग्लीश",
+  clearSearch: "सोद पुसात",
+  about: "आमचे विशीं",
+  projects: "प्रकल्प",
+  events: "कार्यावळी",
+  contact: "संपर्क",
   home: 'मुखेल पान',
   wings: 'आमचे विभाग',
   gallery: 'चित्रसंग्रह',

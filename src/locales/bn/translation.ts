@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "শিখুন • নেতৃত্ব দিন • উদ্ভাবন করুন • সেবা করুন",
+  closeMenu: "মেনু বন্ধ করুন",
+  openMenu: "মেনু খুলুন",
+  languageCount: "২২টি ভারতীয় ভাষা + ইংরেজি",
+  clearSearch: "অনুসন্ধান মুছুন",
   home: 'হোম',
   about: 'আমাদের সম্পর্কে',
   projects: 'প্রকল্প',

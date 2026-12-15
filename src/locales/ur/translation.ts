@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "سیکھیں • قیادت کریں • جدت لائیں • خدمت کریں",
+  closeMenu: "مینو بند کریں",
+  openMenu: "مینو کھولیں",
+  languageCount: "۲۲ بھارتی زبانیں + انگریزی",
+  clearSearch: "تلاش صاف کریں",
   home: 'صفحۂ اول',
   about: 'ہمارے بارے میں',
   projects: 'منصوبے',

@@ -1,4 +1,13 @@
 ﻿const translation = {
+  tagline: "سیکھو • رہنمٲیی کریو • نَو ایجاد کریو • خدمت کریو",
+  closeMenu: "مینو بند کریو",
+  openMenu: "مینو کھولیو",
+  languageCount: "۲۲ ہِندوستانی زبانہٕ + انگریزی",
+  clearSearch: "تلاش صاف کریو",
+  about: "اَسہِ متعلق",
+  projects: "منصوبہٕ",
+  events: "تقریبہٕ",
+  contact: "رابطہٕ",
   home: 'ہوم',
   wings: 'اَسٕنۍ شاخہٕ',
   gallery: 'گیلری',

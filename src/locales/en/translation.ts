@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "LEARN • LEAD • INNOVATE • SERVE",
+  closeMenu: "Close menu",
+  openMenu: "Open menu",
+  languageCount: "22 INDIAN LANGUAGES + ENGLISH",
+  clearSearch: "Clear search",
   home: 'Home',
   about: 'About',
   projects: 'Projects',

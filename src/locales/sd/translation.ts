@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "سکو • اڳواڻي ڪريو • نواڻ آڻيو • خدمت ڪريو",
+  closeMenu: "مينيو بند ڪريو",
+  openMenu: "مينيو کوليو",
+  languageCount: "22 هندستاني ٻوليون + انگريزي",
+  clearSearch: "ڳولا صاف ڪريو",
   home: 'مکيه صفحو',
   about: 'اسان بابت',
   projects: 'منصوبا',

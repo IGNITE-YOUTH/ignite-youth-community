@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "പഠിക്കുക • നയിക്കുക • നവീകരിക്കുക • സേവിക്കുക",
+  closeMenu: "മെനു അടയ്ക്കുക",
+  openMenu: "മെനു തുറക്കുക",
+  languageCount: "22 ഇന്ത്യൻ ഭാഷകൾ + ഇംഗ്ലീഷ്",
+  clearSearch: "തിരയൽ മായ്ക്കുക",
   home: 'ഹോം',
   about: 'ഞങ്ങളെക്കുറിച്ച്',
   projects: 'പദ്ധതികൾ',

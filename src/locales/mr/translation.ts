@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "शिका • नेतृत्व करा • नवनिर्मिती करा • सेवा करा",
+  closeMenu: "मेनू बंद करा",
+  openMenu: "मेनू उघडा",
+  languageCount: "२२ भारतीय भाषा + इंग्रजी",
+  clearSearch: "शोध पुसून टाका",
   home: 'मुख्यपृष्ठ',
   about: 'आमच्याबद्दल',
   projects: 'प्रकल्प',

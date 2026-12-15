@@ -1,4 +1,13 @@
 ﻿const translation = {
+  tagline: "ꯇꯝꯕ • ꯂꯃꯖꯤꯡꯕ • ꯑꯅꯧꯕ ꯑꯁꯥꯡꯕ • ꯊꯕꯛ ꯇꯧꯕ",
+  closeMenu: "ꯃꯦꯅꯨ ꯊꯤꯡꯗꯣꯛꯄ",
+  openMenu: "ꯃꯦꯅꯨ ꯍꯥꯡꯗꯣꯛꯄ",
+  languageCount: "꯲꯲ ꯏꯟꯗꯤꯌꯥꯒꯤ ꯂꯣꯟ + ꯏꯪꯂꯤꯁ",
+  clearSearch: "ꯊꯤꯕꯁꯤꯡ ꯃꯥꯡꯍꯟꯕ",
+  about: "ꯑꯩꯈꯣꯌꯒꯤ ꯃꯔꯝꯗꯥ",
+  projects: "ꯄ꯭ꯔꯣꯖꯦꯛꯇꯁꯤꯡ",
+  events: "ꯊꯧꯔꯥꯡꯁꯤꯡ",
+  contact: "ꯄꯥꯎ ꯐꯥꯎꯅꯕ",
   home: 'ꯃꯌꯥꯢ ꯃꯇꯝ',
   wings: 'ꯑꯩꯈꯣꯌꯒꯤ ꯋꯤꯡꯁꯤꯡ',
   gallery: 'ꯒ꯭ꯌꯥꯂꯔꯤ',

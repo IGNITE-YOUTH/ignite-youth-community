@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "ಕಲಿಯಿರಿ • ಮುನ್ನಡೆಸಿರಿ • ನಾವೀನ್ಯತೆ ತರಿ • ಸೇವೆ ಸಲ್ಲಿಸಿ",
+  closeMenu: "ಮೆನು ಮುಚ್ಚಿರಿ",
+  openMenu: "ಮೆನು ತೆರೆಯಿರಿ",
+  languageCount: "೨೨ ಭಾರತೀಯ ಭಾಷೆಗಳು + ಇಂಗ್ಲಿಷ್",
+  clearSearch: "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ",
   home: 'ಮುಖಪುಟ',
   wings: 'ನಮ್ಮ ವಿಭಾಗಗಳು',
   gallery: 'ಗ್ಯಾಲರಿ',
@@ -7,6 +12,10 @@
   searchLanguages: 'ಭಾಷೆಗಳನ್ನು ಹುಡುಕಿ...',
   noLanguagesFound: 'ಯಾವುದೇ ಭಾಷೆ ಕಂಡುಬಂದಿಲ್ಲ.',
   languageLabel: 'ವೆಬ್‌ಸೈಟ್ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+  about: "ನಮ್ಮ ಬಗ್ಗೆ",
+  projects: "ಯೋಜನೆಗಳು",
+  events: "ಕಾರ್ಯಕ್ರಮಗಳು",
+  contact: "ಸಂಪರ್ಕಿಸಿ",
   homepage: {
   hero: {
     unit: 'ಶ್ರೇಷ್ಠ ಫೌಂಡೇಶನ್‌ನ ಒಂದು ಘಟಕ',

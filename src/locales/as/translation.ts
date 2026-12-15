@@ -1,12 +1,24 @@
-﻿const translation = {
+const translation = {
+  tagline: "শিকক • নেতৃত্ব দিয়ক • উদ্ভাৱন কৰক • সেৱা আগবঢ়াওক",
+  closeMenu: "মেনু বন্ধ কৰক",
+  openMenu: "মেনু খোলক",
+  languageCount: "২২টা ভাৰতীয় ভাষা + ইংৰাজী",
+  clearSearch: "অনুসন্ধান মচকাওক",
+  
+  
   home: 'গৃহ',
+  about: 'আমাৰ বিষয়ে',
+  projects: 'প্ৰকল্পসমূহ',
   wings: 'আমাৰ শাখাসমূহ',
+  events: 'অনুষ্ঠানসমূহ',
   gallery: 'চিত্ৰসম্ভাৰ',
-  join: 'IYC-ত যোগ দিয়ক',
+  contact: 'যোগাযোগ',
+  join: 'IYC-ৰ সৈতে যোগ দিয়ক',
   chooseLanguage: 'আপোনাৰ ভাষা বাছনি কৰক',
   searchLanguages: 'ভাষা বিচাৰক...',
-  noLanguagesFound: 'কোনো ভাষা পোৱা নগ\'ল।',
+  noLanguagesFound: "কোনো ভাষা পোৱা নগল।",
   languageLabel: 'ৱেবছাইটৰ ভাষা বাছনি কৰক',
+
   homepage: {
   hero: {
     unit: 'শ্ৰেষ্ঠা ফাউণ্ডেচনৰ এটা শাখা',

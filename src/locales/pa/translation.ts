@@ -1,4 +1,9 @@
 ﻿const translation = {
+  tagline: "ਸਿੱਖੋ • ਅਗਵਾਈ ਕਰੋ • ਨਵੀਨਤਾ ਲਿਆਓ • ਸੇਵਾ ਕਰੋ",
+  closeMenu: "ਮੀਨੂ ਬੰਦ ਕਰੋ",
+  openMenu: "ਮੀਨੂ ਖੋਲ੍ਹੋ",
+  languageCount: "22 ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ + ਅੰਗਰੇਜ਼ੀ",
+  clearSearch: "ਖੋਜ ਸਾਫ਼ ਕਰੋ",
   home: 'ਮੁੱਖ ਪੰਨਾ',
   about: 'ਸਾਡੇ ਬਾਰੇ',
   projects: 'ਪ੍ਰੋਜੈਕਟ',
