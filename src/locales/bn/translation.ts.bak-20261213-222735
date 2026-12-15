@@ -1,0 +1,15 @@
+const translation = {
+  home: 'হোম',
+  about: 'আমাদের সম্পর্কে',
+  projects: 'প্রকল্প',
+  wings: 'বিভাগ',
+  events: 'অনুষ্ঠান',
+  contact: 'যোগাযোগ',
+  join: 'IYC-তে যোগ দিন',
+  chooseLanguage: 'আপনার ভাষা নির্বাচন করুন',
+  searchLanguages: 'ভাষা খুঁজুন...',
+  noLanguagesFound: 'কোনো ভাষা পাওয়া যায়নি।',
+  languageLabel: 'ওয়েবসাইটের ভাষা নির্বাচন করুন',
+}
+
+export default translation

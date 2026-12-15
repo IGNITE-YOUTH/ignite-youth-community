@@ -1,0 +1,60 @@
+﻿const translation = {
+  home: 'ഹോം',
+  about: 'ഞങ്ങളെക്കുറിച്ച്',
+  projects: 'പദ്ധതികൾ',
+  wings: 'വിഭാഗങ്ങൾ',
+  events: 'പരിപാടികൾ',
+  contact: 'ബന്ധപ്പെടുക',
+  join: 'IYC-യിൽ ചേരുക',
+  chooseLanguage: 'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക',
+  searchLanguages: 'ഭാഷകൾ തിരയുക...',
+  noLanguagesFound: 'ഭാഷകളൊന്നും കണ്ടെത്തിയില്ല.',
+  languageLabel: 'വെബ്‌സൈറ്റ് ഭാഷ തിരഞ്ഞെടുക്കുക',
+  gallery: 'ചിത്രശാല',
+
+  apptitles: {
+    siteName: 'ഇഗ്നൈറ്റ് യൂത്ത് കമ്മ്യൂണിറ്റി',
+    home: 'ഹോം',
+    about: 'ഞങ്ങളെക്കുറിച്ച്',
+    projects: 'ഞങ്ങളുടെ പദ്ധതികൾ',
+    events: 'പരിപാടികൾ',
+    membership: 'IYC-യിൽ ചേരുക',
+    wings: 'ഞങ്ങളുടെ വിഭാഗങ്ങൾ',
+    contact: 'ബന്ധപ്പെടുക',
+    gallery: 'ചിത്രശാല',
+    interviewBooking: 'അഭിമുഖം ബുക്ക് ചെയ്യുക',
+    eventRegistration: 'പരിപാടി രജിസ്ട്രേഷൻ',
+    eventAttendance: 'പരിപാടിയിലെ ഹാജർ',
+    eventDetails: 'പരിപാടിയുടെ വിശദാംശങ്ങൾ',
+    notFound: 'പേജ് കണ്ടെത്തിയില്ല',
+  },
+
+  appcomingsoon: {
+    logoAlt: 'IYC ലോഗോ',
+    notFound: 'പേജ് കണ്ടെത്തിയില്ല',
+    description: 'ഈ പേജ് നിലവിൽ നിർമ്മാണത്തിലാണ്.',
+    backHome: 'ഹോം പേജിലേക്ക് മടങ്ങുക',
+  },
+
+  gallerypage: {
+    eyebrow: 'നിമിഷങ്ങൾ. ഓർമ്മകൾ. സ്വാധീനം.',
+    titleLine1: 'ഞങ്ങളുടെ യാത്ര.',
+    titleLine2: 'ഞങ്ങളുടെ ഓർമ്മകൾ.',
+    description: 'ഇഗ്നൈറ്റ് യൂത്ത് കമ്മ്യൂണിറ്റിയുടെ യാത്രയെ അർത്ഥവത്താക്കുന്ന നിമിഷങ്ങളും ആളുകളും അനുഭവങ്ങളും കണ്ടെത്തൂ.',
+    collection: 'IYC ചിത്രശേഖരം',
+    explore: 'ഞങ്ങളുടെ ചിത്രശാല കാണൂ',
+    photos: 'ചിത്രങ്ങൾ',
+    loadError: 'ചിത്രശാല ലോഡ് ചെയ്യാനായില്ല. ദയവായി അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.',
+    emptyTitle: 'കൂടുതൽ ഓർമ്മകൾ ഉടൻ എത്തും',
+    emptyDescription: 'ഞങ്ങളുടെ ചിത്രശാല പുതുക്കിക്കൊണ്ടിരിക്കുകയാണ്. ദയവായി ഉടൻ വീണ്ടും സന്ദർശിക്കുക.',
+    categories: {
+      all: 'എല്ലാം',
+      events: 'പരിപാടികൾ',
+      initiatives: 'സംരംഭങ്ങൾ',
+      projects: 'പദ്ധതികൾ',
+      community: 'സമൂഹം',
+    },
+  },
+}
+
+export default translation
