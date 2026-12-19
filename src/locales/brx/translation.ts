@@ -21,7 +21,7 @@
 
   homepage: {
   hero: {
-    unit: 'Sreshta Foundation नि मोनसे Unit',
+    unit: 'Sreshta Foundation नि मोनसे एकाइ',
     titleLine1: 'नोंथांनि',
     titleLine2: 'गोहोमखौ जागाय।',
     titleLine3: 'सोलायनायखौ',
@@ -52,13 +52,13 @@
     description: 'भारतनि गुबुन गुबुन जायगानि गोदान मानसिफोरखौ सोमोन्दो खालामनाय आरो सोलोंनायनि मोनथाइ सृष्टि खालामनाय।',
     closing: 'लोगोसे बाराय। गोबां जायगायाव सौहै। असर सृष्टि खालाम।',
     locations: {
-      tamilNadu: 'Tamil Nadu',
-      kerala: 'Kerala',
-      karnataka: 'Karnataka',
-      telangana: 'Telangana',
-      puducherry: 'Puducherry',
-      gujarat: 'Gujarat',
-      bihar: 'Bihar',
+      tamilNadu: 'तमिलनाडु',
+      kerala: 'केरला',
+      karnataka: 'कर्नाटका',
+      telangana: 'तेलंगाना',
+      puducherry: 'पुदुचेरी',
+      gujarat: 'गुजरात',
+      bihar: 'बिहार',
     },
   },
   about: {
@@ -638,4 +638,5 @@ gallerypage: {
 } 
 
 export default translation
+
 

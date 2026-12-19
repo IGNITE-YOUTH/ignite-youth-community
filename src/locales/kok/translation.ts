@@ -67,7 +67,7 @@ homepage: {
     eyebrow: 'आमी कोण',
     titleLine1: 'शक्यतांक',
     titleLine2: 'प्रज्वलित करपी समुदाय.',
-    paragraph1: 'Ignite Youth Community हो Sreshta Foundation चो युवा-चालित उपक्रम आसा. नेतृत्व, शिक्षण, नवकल्पना आनी सेवेद्वारे तरुणांक सक्षम करपाक वचनबद्ध आसा.',
+    paragraph1: 'Ignite Youth Community हो Sreshta Foundation चो तरुणांनी चलयिल्लो उपक्रम आसा. नेतृत्व, शिक्षण, नवकल्पना आनी सेवेद्वारे तरुणांक सक्षम करप हो ह्या उपक्रमाचो हेतू आसा.',
     paragraph2: 'दर एका तरुणांत जबाबदार नेता आनी सकारात्मक बदल घडोवपी शक्ती जावपाची क्षमता आसा अशें आमचें मत.',
     explore: 'आमी कितें करता तें पळयात',
     missionTitle: 'आमचें ध्येय',
@@ -146,7 +146,7 @@ homepage: {
     eyebrow: 'बदलाचो भाग जावात',
     titleLine1: 'तुमचो प्रवास.',
     titleLine2: 'तुमचो प्रभाव.',
-    description: 'तुमकां कल्पना, आवड वा फरक घडोवपाची इच्छा आसा? Ignite Youth Community क जोडात आनी अर्थपूर्ण कार्याचो भाग जावात.',
+    description: 'तुमकां नवी कल्पना, आवड वा सकारात्मक बदल घडोवपाची इच्छा आसा? Ignite Youth Community क जोडून अर्थपूर्ण उपक्रमाचो भाग जावात.',
     getInTouch: 'संपर्क करात',
     followJourney: 'आमचो प्रवास पळयात',
   },
@@ -640,4 +640,5 @@ gallerypage: {
 } 
 
 export default translation
+
 
