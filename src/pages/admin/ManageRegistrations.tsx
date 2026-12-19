@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -11,13 +12,11 @@ import {
   X,
   CalendarDays,
   MapPin,
-  Mail,
-  Phone,
-  GraduationCap,
   FileText,
   Filter,
   ShieldCheck,
   LogOut,
+  Paperclip,
 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 
@@ -26,6 +25,44 @@ type RegistrationStatus =
   | 'reviewed'
   | 'accepted'
   | 'rejected'
+
+type CustomFieldType =
+  | 'short_text'
+  | 'long_text'
+  | 'number'
+  | 'email'
+  | 'phone'
+  | 'date'
+  | 'single_choice'
+  | 'multiple_choice'
+  | 'dropdown'
+  | 'yes_no'
+  | 'file'
+
+type CustomFormField = {
+  id: string
+  label: string
+  type: CustomFieldType
+  required: boolean
+  options?: string[]
+  allowedFileTypes?: string[]
+  maxFileSizeMb?: number
+}
+
+type CustomFileAnswer = {
+  type: 'file'
+  filename?: string
+  storage_path?: string
+  size?: number
+  content_type?: string
+}
+
+type CustomAnswerValue =
+  | string
+  | string[]
+  | number
+  | CustomFileAnswer
+  | null
 
 type Registration = {
   id: string
@@ -41,6 +78,7 @@ type Registration = {
   submission_category: string | null
   submission_path: string | null
   submission_filename: string | null
+  custom_answers?: Record<string, CustomAnswerValue> | null
   status: RegistrationStatus
   created_at: string
 }
@@ -48,6 +86,7 @@ type Registration = {
 type EventOption = {
   id: string
   title: string
+  custom_form_fields?: CustomFormField[] | null
 }
 
 const statuses: RegistrationStatus[] = [
@@ -62,6 +101,32 @@ const statusStyles: Record<RegistrationStatus, string> = {
   reviewed: 'bg-amber-50 text-amber-700',
   accepted: 'bg-emerald-50 text-emerald-700',
   rejected: 'bg-red-50 text-red-700',
+}
+
+function formatAnswer(value: CustomAnswerValue): string {
+  if (value === null || value === undefined || value === '') {
+    return 'Not provided'
+  }
+
+  if (Array.isArray(value)) {
+    return value.length ? value.join(', ') : 'Not provided'
+  }
+
+  if (typeof value === 'object') {
+    return value.filename || 'Uploaded file'
+  }
+
+  return String(value)
+}
+
+function formatFileSize(bytes?: number): string {
+  if (!bytes || bytes <= 0) return ''
+
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(1)} KB`
+  }
+
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
 }
 
 function ManageRegistrations() {
@@ -83,6 +148,11 @@ function ManageRegistrations() {
   const eventMap = useMemo(
     () => new Map(events.map((event) => [event.id, event.title])),
     [events],
+  )
+
+  const selectedEvent = useMemo(
+    () => events.find((event) => event.id === selected?.event_id),
+    [events, selected],
   )
 
   const loadRegistrations = useCallback(async (isRefresh = false) => {
@@ -124,7 +194,7 @@ function ManageRegistrations() {
 
         supabase
           .from('events')
-          .select('id, title'),
+          .select('id, title, custom_form_fields'),
       ])
 
       if (registrationResult.error) {
@@ -138,6 +208,7 @@ function ManageRegistrations() {
       setRegistrations(
         (registrationResult.data ?? []) as Registration[],
       )
+
       setEvents((eventResult.data ?? []) as EventOption[])
     } catch (err) {
       console.error(err)
@@ -194,29 +265,64 @@ function ManageRegistrations() {
     setUpdatingId(null)
   }
 
-  async function downloadSubmission(registration: Registration) {
-    if (!registration.submission_path) return
-
-    setDownloadingId(registration.id)
+  async function openSignedFile(
+    bucket: string,
+    path: string,
+    fileName: string,
+    downloadKey: string,
+  ) {
+    setDownloadingId(downloadKey)
     setError('')
 
     try {
       const { data, error: storageError } = await supabase.storage
-        .from('event-submissions')
-        .createSignedUrl(registration.submission_path, 60)
+        .from(bucket)
+        .createSignedUrl(path, 60, {
+          download: fileName,
+        })
 
       if (storageError) throw storageError
 
       window.open(data.signedUrl, '_blank', 'noopener,noreferrer')
     } catch (err) {
+      console.error(err)
       setError(
         err instanceof Error
           ? `Unable to download file: ${err.message}`
-          : 'Unable to download the submission.',
+          : 'Unable to download the file.',
       )
     } finally {
       setDownloadingId(null)
     }
+  }
+
+  async function downloadSubmission(registration: Registration) {
+    if (!registration.submission_path) return
+
+    await openSignedFile(
+      'event-submissions',
+      registration.submission_path,
+      registration.submission_filename || 'submission',
+      registration.id,
+    )
+  }
+
+  async function downloadCustomFile(
+    registration: Registration,
+    fieldId: string,
+    file: CustomFileAnswer,
+  ) {
+    if (!file.storage_path) {
+      setError('The stored file path is unavailable.')
+      return
+    }
+
+    await openSignedFile(
+      'event-custom-answers',
+      file.storage_path,
+      file.filename || 'uploaded-file',
+      `${registration.id}-${fieldId}`,
+    )
   }
 
   const filteredRegistrations = registrations.filter((item) => {
@@ -224,8 +330,8 @@ function ManageRegistrations() {
 
     const matchesSearch =
       !searchText ||
-      item.participant_name.toLowerCase().includes(searchText) ||
-      item.email.toLowerCase().includes(searchText) ||
+      (item.participant_name || '').toLowerCase().includes(searchText) ||
+      (item.email || '').toLowerCase().includes(searchText) ||
       item.registration_code.toLowerCase().includes(searchText)
 
     const matchesEvent =
@@ -252,7 +358,6 @@ function ManageRegistrations() {
 
   return (
     <div className="min-h-screen bg-[#F7F8F5] text-[#173B3A]">
-
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-[#173B3A]/10 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
@@ -286,7 +391,6 @@ function ManageRegistrations() {
       </header>
 
       <main className="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-14">
-
         {/* Page heading */}
         <button
           onClick={() => navigate('/admin/dashboard')}
@@ -464,7 +568,7 @@ function ManageRegistrations() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-3">
                       <h3 className="font-semibold">
-                        {registration.participant_name}
+                        {registration.participant_name || 'Registration Details'}
                       </h3>
                       <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase ${statusStyles[registration.status]}`}>
                         {registration.status}
@@ -475,21 +579,26 @@ function ManageRegistrations() {
                       {registration.registration_code}
                     </p>
 
-                    <p className="mt-2 break-all text-xs text-[#7B8984]">
-                      {registration.email}
-                    </p>
+                    {registration.email && (
+                      <p className="mt-2 break-all text-xs text-[#7B8984]">
+                        {registration.email}
+                      </p>
+                    )}
 
                     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#7B8984]">
                       <span className="flex items-center gap-1">
                         <CalendarDays size={13} />
                         {eventMap.get(registration.event_id) ?? 'Event'}
                       </span>
-                      <span className="flex items-center gap-1">
-                        <MapPin size={13} />
-                        {[registration.city, registration.state]
-                          .filter(Boolean)
-                          .join(', ') || 'Location not provided'}
-                      </span>
+
+                      {(registration.city || registration.state) && (
+                        <span className="flex items-center gap-1">
+                          <MapPin size={13} />
+                          {[registration.city, registration.state]
+                            .filter(Boolean)
+                            .join(', ')}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -530,8 +639,8 @@ function ManageRegistrations() {
           <ShieldCheck size={21} className="shrink-0 text-[#C78300]" />
           <p className="text-xs leading-6 text-[#596563]">
             Participant information and submitted documents are restricted
-            to authorised IYC administrators. Download links for submissions
-            are temporary and expire after 60 seconds.
+            to authorised IYC administrators. Download links are generated
+            securely and expire after 60 seconds.
           </p>
         </div>
       </main>
@@ -546,13 +655,14 @@ function ManageRegistrations() {
             className="my-auto w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Modal header */}
             <div className="flex items-start justify-between bg-[#173B3A] p-6 text-white md:p-8">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[2px] text-[#F0A000]">
                   Participant Details
                 </p>
                 <h2 className="mt-3 text-2xl">
-                  {selected.participant_name}
+                  {selected.participant_name || 'Registration Details'}
                 </h2>
                 <p className="mt-2 text-sm text-white/65">
                   {selected.registration_code}
@@ -568,7 +678,8 @@ function ManageRegistrations() {
               </button>
             </div>
 
-            <div className="space-y-6 p-6 md:p-8">
+            <div className="max-h-[75vh] space-y-6 overflow-y-auto p-6 md:p-8">
+              {/* Registration information */}
               <div>
                 <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#008F8C]">
                   Registration Information
@@ -580,74 +691,163 @@ function ManageRegistrations() {
                     label="Event"
                     value={eventMap.get(selected.event_id) ?? 'Event'}
                   />
+
                   <Detail
                     icon={<CalendarDays size={16} />}
                     label="Registered On"
                     value={new Date(selected.created_at).toLocaleString()}
                   />
-                  <Detail
-                    icon={<Mail size={16} />}
-                    label="Email"
-                    value={selected.email}
-                  />
-                  <Detail
-                    icon={<Phone size={16} />}
-                    label="Phone"
-                    value={selected.phone || 'Not provided'}
-                  />
-                  <Detail
-                    icon={<GraduationCap size={16} />}
-                    label="Institution"
-                    value={selected.institution || 'Not provided'}
-                  />
-                  <Detail
-                    icon={<MapPin size={16} />}
-                    label="City and State"
-                    value={
-                      [selected.city, selected.state]
-                        .filter(Boolean)
-                        .join(', ') || 'Not provided'
-                    }
-                  />
                 </div>
               </div>
 
-              <div className="border-t border-[#173B3A]/10 pt-5">
-                <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#008F8C]">
-                  Submission Details
-                </p>
+              {/* Submission details - only show when information exists */}
+              {(selected.submission_title ||
+                selected.submission_category ||
+                selected.submission_path) && (
+                <div className="border-t border-[#173B3A]/10 pt-5">
+                  <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#008F8C]">
+                    Submission Details
+                  </p>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Detail
-                    icon={<FileText size={16} />}
-                    label="Submission Title"
-                    value={selected.submission_title || 'No submission'}
-                  />
-                  <Detail
-                    icon={<FileText size={16} />}
-                    label="Category"
-                    value={selected.submission_category || 'Not applicable'}
-                  />
-                </div>
-
-                {selected.submission_path && (
-                  <button
-                    onClick={() => downloadSubmission(selected)}
-                    disabled={downloadingId === selected.id}
-                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#008F8C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#007B78] disabled:opacity-50"
-                  >
-                    {downloadingId === selected.id ? (
-                      <RefreshCw size={17} className="animate-spin" />
-                    ) : (
-                      <Download size={17} />
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {selected.submission_title && (
+                      <Detail
+                        icon={<FileText size={16} />}
+                        label="Submission Title"
+                        value={selected.submission_title}
+                      />
                     )}
-                    {downloadingId === selected.id
-                      ? 'Preparing Download...'
-                      : `Download ${selected.submission_filename || 'Submission'}`}
-                  </button>
-                )}
-              </div>
 
+                    {selected.submission_category && (
+                      <Detail
+                        icon={<FileText size={16} />}
+                        label="Category"
+                        value={selected.submission_category}
+                      />
+                    )}
+                  </div>
+
+                  {selected.submission_path && (
+                    <button
+                      onClick={() => downloadSubmission(selected)}
+                      disabled={downloadingId === selected.id}
+                      className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#008F8C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#007B78] disabled:opacity-50"
+                    >
+                      {downloadingId === selected.id ? (
+                        <RefreshCw size={17} className="animate-spin" />
+                      ) : (
+                        <Download size={17} />
+                      )}
+
+                      {downloadingId === selected.id
+                        ? 'Preparing Download...'
+                        : `Download ${selected.submission_filename || 'Submission'}`}
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {/* Dynamic custom answers */}
+              {selectedEvent?.custom_form_fields &&
+                selectedEvent.custom_form_fields.length > 0 && (
+                  <div className="border-t border-[#173B3A]/10 pt-5">
+                    <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#008F8C]">
+                      User Details
+                    </p>
+                    <p className="mb-4 text-xs text-[#7B8984]">
+                      Answers submitted for this event's custom questions.
+                    </p>
+
+                    <div className="space-y-4">
+                      {selectedEvent.custom_form_fields.map((field) => {
+                        const answer = selected.custom_answers?.[field.id]
+
+                        const isFile =
+                          field.type === 'file' &&
+                          answer !== null &&
+                          typeof answer === 'object' &&
+                          !Array.isArray(answer)
+
+                        const fileAnswer = isFile
+                          ? (answer as CustomFileAnswer)
+                          : null
+
+                        return (
+                          <div
+                            key={field.id}
+                            className="rounded-xl border border-[#173B3A]/10 bg-[#F7F8F5] p-4"
+                          >
+                            <p className="text-xs font-bold text-[#008F8C]">
+                              {field.label}
+                              {field.required && (
+                                <span className="ml-1 text-red-500">*</span>
+                              )}
+                            </p>
+
+                            {fileAnswer ? (
+                              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div className="flex min-w-0 items-start gap-3">
+                                  <div className="rounded-lg bg-[#E5F3EF] p-2 text-[#008F8C]">
+                                    <Paperclip size={18} />
+                                  </div>
+                                  <div className="min-w-0">
+                                    <p className="break-all text-sm font-medium text-[#173B3A]">
+                                      {fileAnswer.filename || 'Uploaded file'}
+                                    </p>
+                                    <p className="mt-1 text-xs text-[#7B8984]">
+                                      {formatFileSize(fileAnswer.size)}
+                                      {fileAnswer.content_type
+                                        ? ` · ${fileAnswer.content_type}`
+                                        : ''}
+                                    </p>
+                                  </div>
+                                </div>
+
+                                {fileAnswer.storage_path ? (
+                                  <button
+                                    onClick={() =>
+                                      downloadCustomFile(
+                                        selected,
+                                        field.id,
+                                        fileAnswer,
+                                      )
+                                    }
+                                    disabled={
+                                      downloadingId ===
+                                      `${selected.id}-${field.id}`
+                                    }
+                                    className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#008F8C] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#007B78] disabled:opacity-50"
+                                  >
+                                    {downloadingId ===
+                                    `${selected.id}-${field.id}` ? (
+                                      <RefreshCw
+                                        size={14}
+                                        className="animate-spin"
+                                      />
+                                    ) : (
+                                      <Download size={14} />
+                                    )}
+                                    Download File
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-[#7B8984]">
+                                    File path unavailable
+                                  </span>
+                                )}
+                              </div>
+                            ) : (
+                              <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-[#173B3A]">
+                                {formatAnswer(answer ?? null)}
+                              </p>
+                            )}
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+
+              {/* Update status */}
               <div className="border-t border-[#173B3A]/10 pt-5">
                 <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#008F8C]">
                   Update Registration Status
@@ -688,7 +888,7 @@ function Detail({
   label,
   value,
 }: {
-  icon: React.ReactNode
+  icon: ReactNode
   label: string
   value: string
 }) {
