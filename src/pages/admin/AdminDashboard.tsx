@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -169,6 +169,13 @@ function AdminDashboard() {
       number: '07',
     },
     {
+  title: 'Interview Schedules',
+  description: 'Create interview dates and time slots, set durations and buffers, and publish availability.',
+  icon: CalendarDays,
+  link: '/admin/interview-schedules',
+  number: '09',
+  },
+  {
   title: 'Interview Bookings',
   description: 'View interview reservations, applicant details, booking statuses and cancellation history.',
   icon: CalendarDays,
@@ -389,3 +396,4 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard
+
