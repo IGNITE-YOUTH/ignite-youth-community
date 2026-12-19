@@ -1,4 +1,4 @@
-﻿
+
 const translation = {
   tagline: "सीखें • नेतृत्व करें • नवाचार करें • सेवा करें",
   closeMenu: "मेनू बंद करें",
