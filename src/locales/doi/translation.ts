@@ -429,6 +429,26 @@ const translation = {
       action: "Ignite Youth Community च जुड़ो",
     },
   },
+
+gallerypage: {
+    eyebrow: 'पल। यादां। असर।',
+    titleLine1: 'असेंदी यात्रा।',
+    titleLine2: 'असेंदी यादां।',
+    description: 'इग्नाइट यूथ कम्युनिटी दी यात्रा गी अर्थपूर्ण बनान आली पलें, लोकें ते तजुर्बें गी दिक्खो।',
+    collection: 'IYC संग्रह',
+    explore: 'असेंदी गैलरी दिक्खो',
+    photos: 'फोटो',
+    loadError: 'गैलरी लोड नेईं होई सकी। कृपा करियै बाद च फिर कोशिश करो।',
+    emptyTitle: 'होर यादां जल्द आवङन',
+    emptyDescription: 'असेंदी गैलरी अपडेट होआ करदी ऐ। कृपा करियै फिरी आओ।',
+    categories: {
+      all: 'सब',
+      events: 'कार्यक्रम',
+      initiatives: 'पहल',
+      projects: 'प्रोजेक्ट',
+      community: 'समुदाय',
+    },
+  },
 } 
 
 export default translation

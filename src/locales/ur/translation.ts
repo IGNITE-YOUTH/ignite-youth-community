@@ -456,6 +456,26 @@ homepage: {
       action: "Ignite Youth Community میں شامل ہوں",
     },
   },
+
+gallerypage: {
+    eyebrow: 'لمحات۔ یادیں۔ اثر۔',
+    titleLine1: 'ہمارا سفر۔',
+    titleLine2: 'ہماری یادیں۔',
+    description: 'ان لمحات، لوگوں اور تجربات کو دریافت کریں جو اگنائٹ یوتھ کمیونٹی کے سفر کو بامعنی بناتے ہیں۔',
+    collection: 'IYC مجموعہ',
+    explore: 'ہماری گیلری دیکھیں',
+    photos: 'تصاویر',
+    loadError: 'گیلری لوڈ نہیں ہو سکی۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔',
+    emptyTitle: 'مزید یادیں جلد آ رہی ہیں',
+    emptyDescription: 'ہماری گیلری کو اپ ڈیٹ کیا جا رہا ہے۔ براہِ کرم جلد دوبارہ تشریف لائیں۔',
+    categories: {
+      all: 'سب',
+      events: 'تقریبات',
+      initiatives: 'اقدامات',
+      projects: 'منصوبے',
+      community: 'کمیونٹی',
+    },
+  },
 } 
 
 export default translation

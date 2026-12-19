@@ -402,6 +402,26 @@ homepage: {
       action: "Ignite Youth Community ਨਾਲ ਜੁੜੋ",
     },
   },
+
+gallerypage: {
+    eyebrow: 'ਪਲ। ਯਾਦਾਂ। ਪ੍ਰਭਾਵ।',
+    titleLine1: 'ਸਾਡਾ ਸਫ਼ਰ।',
+    titleLine2: 'ਸਾਡੀਆਂ ਯਾਦਾਂ।',
+    description: 'ਇਗਨਾਈਟ ਯੂਥ ਕਮਿਊਨਿਟੀ ਦੇ ਸਫ਼ਰ ਨੂੰ ਅਰਥਪੂਰਨ ਬਣਾਉਣ ਵਾਲੇ ਪਲਾਂ, ਲੋਕਾਂ ਅਤੇ ਤਜਰਬਿਆਂ ਨੂੰ ਵੇਖੋ।',
+    collection: 'IYC ਸੰਗ੍ਰਹਿ',
+    explore: 'ਸਾਡੀ ਗੈਲਰੀ ਵੇਖੋ',
+    photos: 'ਤਸਵੀਰਾਂ',
+    loadError: 'ਗੈਲਰੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    emptyTitle: 'ਹੋਰ ਯਾਦਾਂ ਜਲਦੀ ਆ ਰਹੀਆਂ ਹਨ',
+    emptyDescription: 'ਸਾਡੀ ਗੈਲਰੀ ਅੱਪਡੇਟ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਜਲਦੀ ਦੁਬਾਰਾ ਆਓ।',
+    categories: {
+      all: 'ਸਾਰੇ',
+      events: 'ਸਮਾਗਮ',
+      initiatives: 'ਪਹਿਲਕਦਮੀਆਂ',
+      projects: 'ਪ੍ਰੋਜੈਕਟ',
+      community: 'ਭਾਈਚਾਰਾ',
+    },
+  },
 } 
 
 export default translation

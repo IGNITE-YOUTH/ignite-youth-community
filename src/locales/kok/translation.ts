@@ -485,6 +485,26 @@ homepage: {
       action: "इग्नाइट यूथ कम्युनिटींत सामील जावात",
     },
   },
+
+gallerypage: {
+    eyebrow: 'क्षणां. यादो. परिणाम.',
+    titleLine1: 'आमचो प्रवास.',
+    titleLine2: 'आमच्यो यादो.',
+    description: 'इग्नायट यूथ कम्युनिटीचो प्रवास अर्थपूर्ण करपी क्षण, लोक आनी अणभव सोदून काडात.',
+    collection: 'IYC संग्रह',
+    explore: 'आमची गॅलरी पळयात',
+    photos: 'फोटो',
+    loadError: 'गॅलरी लोड करपाक शकली ना. उपकार करून मागीर परत यत्न करात.',
+    emptyTitle: 'आनीक यादो लवकरच येतल्यो',
+    emptyDescription: 'आमची गॅलरी अद्ययावत करतात. उपकार करून मागीर परत भेट दियात.',
+    categories: {
+      all: 'सगळे',
+      events: 'कार्यक्रम',
+      initiatives: 'उपक्रम',
+      projects: 'प्रकल्प',
+      community: 'समुदाय',
+    },
+  },
 } 
 
 export default translation

@@ -402,6 +402,26 @@ homepage: {
       action: "Ignite Youth Community ରେ ଯୋଗ ଦିଅନ୍ତୁ",
     },
   },
+
+gallerypage: {
+    eyebrow: 'ମୁହୂର୍ତ୍ତ। ସ୍ମୃତି। ପ୍ରଭାବ।',
+    titleLine1: 'ଆମ ଯାତ୍ରା।',
+    titleLine2: 'ଆମ ସ୍ମୃତି।',
+    description: 'ଇଗ୍ନାଇଟ୍ ୟୁଥ୍ କମ୍ୟୁନିଟିର ଯାତ୍ରାକୁ ଅର୍ଥପୂର୍ଣ୍ଣ କରୁଥିବା ମୁହୂର୍ତ୍ତ, ଲୋକ ଓ ଅନୁଭୂତିଗୁଡ଼ିକୁ ଅନ୍ୱେଷଣ କରନ୍ତୁ।',
+    collection: 'IYC ସଂଗ୍ରହ',
+    explore: 'ଆମ ଗ୍ୟାଲେରୀ ଦେଖନ୍ତୁ',
+    photos: 'ଫଟୋ',
+    loadError: 'ଗ୍ୟାଲେରୀ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+    emptyTitle: 'ଅଧିକ ସ୍ମୃତି ଶୀଘ୍ର ଆସୁଛି',
+    emptyDescription: 'ଆମ ଗ୍ୟାଲେରୀ ଅପଡେଟ୍ ହେଉଛି। ଦୟାକରି ଶୀଘ୍ର ପୁଣି ଆସନ୍ତୁ।',
+    categories: {
+      all: 'ସମସ୍ତ',
+      events: 'କାର୍ଯ୍ୟକ୍ରମ',
+      initiatives: 'ପଦକ୍ଷେପ',
+      projects: 'ପ୍ରକଳ୍ପ',
+      community: 'ସମୁଦାୟ',
+    },
+  },
 } 
 
 export default translation

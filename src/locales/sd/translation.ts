@@ -456,6 +456,26 @@ homepage: {
       action: "Ignite Youth Community ۾ شامل ٿيو",
     },
   },
+
+gallerypage: {
+    eyebrow: 'لمحا۔ يادون۔ اثر۔',
+    titleLine1: 'اسان جو سفر۔',
+    titleLine2: 'اسان جون يادون۔',
+    description: 'اگنائيٽ يوٿ ڪميونٽي جي سفر کي بامعنيٰ بڻائيندڙ لمحن، ماڻهن ۽ تجربن کي ڏسو۔',
+    collection: 'IYC مجموعو',
+    explore: 'اسان جي گيلري ڏسو',
+    photos: 'تصويرون',
+    loadError: 'گيلري لوڊ نه ٿي سگهي۔ مهرباني ڪري پوءِ ٻيهر ڪوشش ڪريو۔',
+    emptyTitle: 'وڌيڪ يادون جلد اچي رهيون آهن',
+    emptyDescription: 'اسان جي گيلري کي اپڊيٽ ڪيو پيو وڃي۔ مهرباني ڪري جلد ٻيهر اچو۔',
+    categories: {
+      all: 'سڀ',
+      events: 'تقريبون',
+      initiatives: 'ڪوششون',
+      projects: 'منصوبا',
+      community: 'برادري',
+    },
+  },
 } 
 
 export default translation

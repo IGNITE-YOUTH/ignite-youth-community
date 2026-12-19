@@ -483,6 +483,26 @@ const translation = {
       action: "Ignite Youth Community आव बाहागो ला",
     },
   },
+
+gallerypage: {
+    eyebrow: 'सम। सुथाय। गोहोम।',
+    titleLine1: 'जोंनि लामा।',
+    titleLine2: 'जोंनि सुथाय।',
+    description: 'Ignite Youth Community नि लामाखौ गोसो गोनां खालामनाय सम, मानसि आरो रोंगौथिखौ नाय।',
+    collection: 'IYC फोरमायथि',
+    explore: 'जोंनि ग्यालेरी नाय',
+    photos: 'फोटो',
+    loadError: 'ग्यालेरी लोड खालामनो हायाखै। अननानै उनाव फिन नाजा।',
+    emptyTitle: 'गोबां सुथाय फैनाय थागोन',
+    emptyDescription: 'जोंनि ग्यालेरीखौ अपडेट खालामगासिनो दं। अननानै उनाव फिन नाय।',
+    categories: {
+      all: 'गासै',
+      events: 'इवेन्ट',
+      initiatives: 'आगु बाहायनाय',
+      projects: 'प्रजेक्ट',
+      community: 'समाज',
+    },
+  },
 } 
 
 export default translation

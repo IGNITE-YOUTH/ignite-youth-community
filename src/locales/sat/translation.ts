@@ -456,6 +456,26 @@ homepage: {
       action: "Ignite Youth Community ᱨᱮ ᱥᱟᱹᱢᱤᱞ ᱦᱩᱭ ᱢᱮ",
     },
   },
+
+gallerypage: {
+    eyebrow: 'ᱚᱠᱛᱚ ᱠᱚ। ᱥᱩᱢᱩᱝ ᱠᱚ। ᱯᱨᱚᱵᱷᱟᱵᱽ।',
+    titleLine1: 'ᱟᱞᱮᱭᱟᱜ ᱥᱮᱱᱚᱜ।',
+    titleLine2: 'ᱟᱞᱮᱭᱟᱜ ᱥᱩᱢᱩᱝ ᱠᱚ।',
+    description: 'Ignite Youth Community ᱨᱮᱭᱟᱜ ᱥᱮᱱᱚᱜ ᱢᱟᱹᱱᱮ ᱮᱢ ᱟᱠᱟᱫ ᱚᱠᱛᱚ, ᱦᱚᱲ ᱟᱨ ᱚᱱᱩᱵᱷᱚᱵ ᱠᱚ ᱧᱮᱞ ᱢᱮ।',
+    collection: 'IYC ᱥᱟᱸᱜᱨᱟᱦ',
+    explore: 'ᱟᱞᱮᱭᱟᱜ ᱜᱮᱞᱟᱨᱤ ᱧᱮᱞ ᱢᱮ',
+    photos: 'ᱯᱷᱚᱴᱚ ᱠᱚ',
+    loadError: 'ᱜᱮᱞᱟᱨᱤ ᱞᱳᱰ ᱵᱟᱹᱭ ᱦᱚᱪᱚ ᱞᱮᱱᱟ। ᱫᱚᱭᱟ ᱠᱟᱛᱮ ᱛᱟᱭᱚᱢ ᱨᱮ ᱯᱷᱮᱨ ᱪᱮᱥᱴᱟ ᱢᱮ।',
+    emptyTitle: 'ᱟᱨᱦᱚᱸ ᱥᱩᱢᱩᱝ ᱠᱚ ᱛᱤᱦᱤᱧ ᱦᱤᱡᱩᱜ ᱟ',
+    emptyDescription: 'ᱟᱞᱮᱭᱟᱜ ᱜᱮᱞᱟᱨᱤ ᱟᱯᱰᱮᱴ ᱦᱚᱪᱚ ᱦᱚᱭᱚᱜ ᱠᱟᱱᱟ। ᱫᱚᱭᱟ ᱠᱟᱛᱮ ᱛᱤᱦᱤᱧ ᱯᱷᱮᱨ ᱧᱮᱞ ᱢᱮ।',
+    categories: {
+      all: 'ᱡᱚᱛᱚ',
+      events: 'ᱚᱱᱚᱞ ᱠᱚ',
+      initiatives: 'ᱯᱟᱦᱞ ᱠᱚ',
+      projects: 'ᱯᱨᱚᱡᱮᱠᱴ ᱠᱚ',
+      community: 'ᱥᱚᱢᱟᱡᱽ',
+    },
+  },
 } 
 
 export default translation

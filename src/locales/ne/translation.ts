@@ -402,6 +402,26 @@ homepage: {
       action: "Ignite Youth Community मा जोडिनुहोस्",
     },
   },
+
+gallerypage: {
+    eyebrow: 'क्षणहरू। सम्झनाहरू। प्रभाव।',
+    titleLine1: 'हाम्रो यात्रा।',
+    titleLine2: 'हाम्रा सम्झनाहरू।',
+    description: 'इग्नाइट युथ कम्युनिटीको यात्रालाई अर्थपूर्ण बनाउने क्षणहरू, मानिसहरू र अनुभवहरू अन्वेषण गर्नुहोस्।',
+    collection: 'IYC सङ्ग्रह',
+    explore: 'हाम्रो ग्यालरी हेर्नुहोस्',
+    photos: 'तस्बिरहरू',
+    loadError: 'ग्यालरी लोड गर्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।',
+    emptyTitle: 'थप सम्झनाहरू चाँडै आउँदैछन्',
+    emptyDescription: 'हाम्रो ग्यालरी अद्यावधिक हुँदैछ। कृपया चाँडै फेरि आउनुहोस्।',
+    categories: {
+      all: 'सबै',
+      events: 'कार्यक्रमहरू',
+      initiatives: 'पहलहरू',
+      projects: 'परियोजनाहरू',
+      community: 'समुदाय',
+    },
+  },
 } 
 
 export default translation

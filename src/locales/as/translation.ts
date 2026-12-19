@@ -432,6 +432,26 @@ const translation = {
       action: "ইগনাইট যুথ কমিউনিটিত যোগদান কৰক",
     },
   },
+
+gallerypage: {
+    eyebrow: 'মুহূৰ্ত। স্মৃতি। প্ৰভাৱ।',
+    titleLine1: 'আমাৰ যাত্ৰা।',
+    titleLine2: 'আমাৰ স্মৃতি।',
+    description: 'ইগনাইট ইউথ কমিউনিটিৰ যাত্ৰাক অৰ্থপূৰ্ণ কৰি তোলা মুহূৰ্ত, মানুহ আৰু অভিজ্ঞতাসমূহ অন্বেষণ কৰক।',
+    collection: 'IYC সংগ্ৰহ',
+    explore: 'আমাৰ গেলেৰী চাওক',
+    photos: 'ফটো',
+    loadError: 'গেলেৰী লোড কৰিব পৰা নগল। অনুগ্ৰহ কৰি পিছত পুনৰ চেষ্টা কৰক।',
+    emptyTitle: 'অধিক স্মৃতি অতি সোনকালে আহি আছে',
+    emptyDescription: 'আমাৰ গেলেৰী আপডেট কৰা হৈছে। অনুগ্ৰহ কৰি সোনকালে পুনৰ চাওক।',
+    categories: {
+      all: 'সকলো',
+      events: 'অনুষ্ঠান',
+      initiatives: 'উদ্যোগ',
+      projects: 'প্ৰকল্প',
+      community: 'সমাজ',
+    },
+  },
 } 
 
 export default translation

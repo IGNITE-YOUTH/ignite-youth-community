@@ -402,6 +402,26 @@ homepage: {
       action: "इग्नाइट यूथ कम्युनिटीमध्ये सामील व्हा",
     },
   },
+
+gallerypage: {
+    eyebrow: 'क्षणे. आठवणी. प्रभाव.',
+    titleLine1: 'आमचा प्रवास.',
+    titleLine2: 'आमच्या आठवणी.',
+    description: 'इग्नाइट यूथ कम्युनिटीचा प्रवास अर्थपूर्ण करणारे क्षण, माणसे आणि अनुभव जाणून घ्या.',
+    collection: 'IYC संग्रह',
+    explore: 'आमची गॅलरी पहा',
+    photos: 'फोटो',
+    loadError: 'गॅलरी लोड करता आली नाही. कृपया नंतर पुन्हा प्रयत्न करा.',
+    emptyTitle: 'आणखी आठवणी लवकरच येत आहेत',
+    emptyDescription: 'आमची गॅलरी अद्ययावत केली जात आहे. कृपया लवकरच पुन्हा भेट द्या.',
+    categories: {
+      all: 'सर्व',
+      events: 'कार्यक्रम',
+      initiatives: 'उपक्रम',
+      projects: 'प्रकल्प',
+      community: 'समुदाय',
+    },
+  },
 } 
 
 export default translation

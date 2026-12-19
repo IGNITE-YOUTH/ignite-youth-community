@@ -485,7 +485,26 @@ homepage: {
       description: "IYCꯒꯤ ꯃꯔꯨꯑꯣꯏꯕ ꯃꯤ ꯑꯣꯏꯔꯒ ꯈꯪꯕ, ꯁꯝꯅꯕ, ꯂꯤꯗꯔꯁꯤꯞ ꯂꯧꯕ ꯑꯃꯁꯨꯡ ꯊꯧꯗꯥꯡ ꯂꯧꯕꯒꯤ ꯊꯧꯅꯕꯁꯤꯡ ꯈꯪꯕꯤꯌꯨ꯫",
       action: "ꯏꯒꯅꯥꯏꯠ ꯌꯨꯠ ꯀꯃꯌꯨꯅꯤꯇꯤꯗ ꯌꯥꯎꯕꯤꯌꯨ",
     },
-  },}
+  },},
 
+gallerypage: {
+    eyebrow: 'ꯃꯇꯝꯁꯤꯡ꯫ ꯅꯤꯡꯁꯤꯡꯕꯁꯤꯡ꯫ ꯃꯔꯨꯑꯣꯏꯕ꯫',
+    titleLine1: 'ꯑꯩꯈꯣꯏꯒꯤ ꯂꯝꯆꯠ꯫',
+    titleLine2: 'ꯑꯩꯈꯣꯏꯒꯤ ꯅꯤꯡꯁꯤꯡꯕꯁꯤꯡ꯫',
+    description: 'Ignite Youth Community ꯒꯤ ꯂꯝꯆꯠꯇꯥ ꯃꯔꯨꯑꯣꯏꯕ ꯑꯣꯏꯍꯜꯂꯤꯕ ꯃꯇꯝꯁꯤꯡ, ꯃꯤꯑꯣꯏꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯑꯅꯨꯚꯕꯁꯤꯡ ꯌꯦꯡꯉꯨ꯫',
+    collection: 'IYC ꯀꯂꯦꯛꯁꯟ',
+    explore: 'ꯑꯩꯈꯣꯏꯒꯤ ꯒꯦꯂꯔꯤ ꯌꯦꯡꯉꯨ',
+    photos: 'ꯐꯣꯇꯣꯁꯤꯡ',
+    loadError: 'ꯒꯦꯂꯔꯤ ꯂꯣꯗ ꯇꯧꯕꯥ ꯉꯃꯗꯦ꯫ ꯃꯇꯨꯡꯗꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯆꯦꯛꯁꯤꯟꯕꯤꯌꯨ꯫',
+    emptyTitle: 'ꯑꯇꯩ ꯅꯤꯡꯁꯤꯡꯕꯁꯤꯡ ꯃꯇꯝ ꯀꯨꯏꯗꯥ ꯂꯥꯛꯀꯅꯤ',
+    emptyDescription: 'ꯑꯩꯈꯣꯏꯒꯤ ꯒꯦꯂꯔꯤ ꯑꯅꯧꯕꯥ ꯇꯧꯔꯤ꯫ ꯃꯇꯨꯡꯗꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯂꯥꯛꯎ꯫',
+    categories: {
+      all: 'ꯄꯨꯝꯅꯃꯛ',
+      events: 'ꯊꯧꯔꯝꯁꯤꯡ',
+      initiatives: 'ꯑꯍꯣꯡꯕꯁꯤꯡ',
+      projects: 'ꯄ꯭ꯔꯣꯖꯦꯛꯇꯁꯤꯡ',
+      community: 'ꯀꯃꯌꯨꯅꯤꯇꯤ',
+    },
+  },
 }
 export default translation

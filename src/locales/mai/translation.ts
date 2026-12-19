@@ -485,7 +485,26 @@ homepage: {
       description: "IYC के हिस्सा बनू आ सीखबाक, जुड़बाक, नेतृत्व करबाक आ योगदान देबाक अवसर खोजू।",
       action: "इग्नाइट यूथ कम्युनिटीमे जुड़ू",
     },
-  },}
+  },},
 
+gallerypage: {
+    eyebrow: 'क्षण। याद। प्रभाव।',
+    titleLine1: 'हमर यात्रा।',
+    titleLine2: 'हमर याद।',
+    description: 'इग्नाइट यूथ कम्युनिटी के यात्रा के अर्थपूर्ण बनेनिहार क्षण, लोक आ अनुभव सभ देखू।',
+    collection: 'IYC संग्रह',
+    explore: 'हमर गैलरी देखू',
+    photos: 'फोटो',
+    loadError: 'गैलरी लोड नहि भ सकल। कृपया बाद मे फेर प्रयास करू।',
+    emptyTitle: 'आओर याद सभ जल्दिए आबि रहल अछि',
+    emptyDescription: 'हमर गैलरी अपडेट भ रहल अछि। कृपया फेर जल्दिए देखू।',
+    categories: {
+      all: 'सभ',
+      events: 'कार्यक्रम',
+      initiatives: 'पहल',
+      projects: 'परियोजना',
+      community: 'समुदाय',
+    },
+  },
 }
 export default translation
