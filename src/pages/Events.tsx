@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import AnimatedSection from '../components/AnimatedSection'
 import AnimatedCard from '../components/AnimatedCard'
 import { useGlobalLoading } from '../context/LoadingContext'
@@ -32,26 +33,55 @@ type EventRow = {
   guidelines_url: string | null
 }
 
-function formatDate(value: string) {
-  return new Date(value).toLocaleDateString('en-IN', {
+function formatDate(value: string, locale: string) {
+  return new Date(value).toLocaleDateString(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   })
 }
 
-function formatTime(value: string) {
-  return new Date(value).toLocaleTimeString('en-IN', {
+function formatTime(value: string, locale: string) {
+  return new Date(value).toLocaleTimeString(locale, {
     hour: 'numeric',
     minute: '2-digit',
   })
 }
 
 function Events() {
+  const { t, i18n } = useTranslation()
   const [events, setEvents] = useState<EventRow[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const { setDataLoading } = useGlobalLoading()
+
+  const localeMap: Record<string, string> = {
+    en: 'en-IN',
+    as: 'as-IN',
+    bn: 'bn-IN',
+    brx: 'hi-IN',
+    doi: 'hi-IN',
+    gu: 'gu-IN',
+    hi: 'hi-IN',
+    kn: 'kn-IN',
+    ks: 'ur-IN',
+    kok: 'kok-IN',
+    mai: 'hi-IN',
+    ml: 'ml-IN',
+    mni: 'mni-IN',
+    mr: 'mr-IN',
+    ne: 'ne-NP',
+    or: 'or-IN',
+    pa: 'pa-IN',
+    sa: 'sa-IN',
+    sat: 'sat-IN',
+    sd: 'sd-IN',
+    ta: 'ta-IN',
+    te: 'te-IN',
+    ur: 'ur-PK',
+  }
+
+  const dateLocale = localeMap[i18n.resolvedLanguage || 'en'] || 'en-IN'
 
   const loadEvents = useCallback(async () => {
     setLoading(true)
@@ -66,14 +96,14 @@ function Events() {
         .order('event_date', { ascending: true })
 
       if (error) {
-        setError('Unable to load events right now. Please try again.')
+        setError('load')
         console.error('Events loading error:', error.message)
       } else {
         setEvents((data ?? []) as EventRow[])
       }
     } catch (err) {
       console.error('Events loading error:', err)
-      setError('Unable to load events right now. Please try again.')
+      setError('load')
     } finally {
       setLoading(false)
       setDataLoading(false)
@@ -104,17 +134,21 @@ function Events() {
     delay?: number
   }) {
     return (
-      <AnimatedCard delay={delay}>
-        <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#173B3A]/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <AnimatedCard delay={delay} className="w-full min-w-0">
+  <article className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-[#173B3A]/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
           <a
             href={`/events/${event.id}`}
             className="relative block aspect-[16/9] overflow-hidden bg-[#E5F3EF]"
-            aria-label={`View details for ${event.title}`}
+            aria-label={t('eventspage.card.viewDetailsFor', {
+              title: event.title,
+            })}
           >
             {event.poster_url ? (
               <img
                 src={event.poster_url}
-                alt={`${event.title} poster`}
+                alt={t('eventspage.card.posterAlt', {
+                  title: event.title,
+                })}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
             ) : (
@@ -134,7 +168,9 @@ function Events() {
                   : 'bg-white text-[#008F8C]'
               }`}
             >
-              {past ? 'Completed' : 'Upcoming Event'}
+              {past
+                ? t('eventspage.card.completed')
+                : t('eventspage.card.upcoming')}
             </span>
           </a>
 
@@ -150,12 +186,12 @@ function Events() {
             <div className="mt-5 space-y-3 border-t border-[#173B3A]/10 pt-5 text-xs text-[#596563]">
               <div className="flex items-center gap-2">
                 <CalendarDays size={15} className="shrink-0 text-[#008F8C]" />
-                {formatDate(event.event_date)}
+                {formatDate(event.event_date, dateLocale)}
               </div>
 
               <div className="flex items-center gap-2">
                 <Clock3 size={15} className="shrink-0 text-[#008F8C]" />
-                {formatTime(event.event_date)}
+                {formatTime(event.event_date, dateLocale)}
               </div>
 
               <div className="flex items-center gap-2">
@@ -166,7 +202,7 @@ function Events() {
               {event.guidelines_url && (
                 <div className="flex items-center gap-2 text-[#008F8C]">
                   <FileText size={15} />
-                  Guidelines available
+                  {t('eventspage.card.guidelines')}
                 </div>
               )}
             </div>
@@ -175,7 +211,7 @@ function Events() {
               href={`/events/${event.id}`}
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#008F8C]/25 bg-[#E5F3EF] px-5 py-3 text-sm font-bold text-[#008F8C] transition hover:bg-[#008F8C] hover:text-white"
             >
-              View Event Details <ArrowRight size={16} />
+              {t('eventspage.card.details')} <ArrowRight size={16} />
             </a>
           </div>
         </article>
@@ -185,7 +221,6 @@ function Events() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#F7F8F5] text-[#263735]">
-
       <Header />
 
       <main className="pt-[76px]">
@@ -195,33 +230,34 @@ function Events() {
           <div className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-96 w-96 rounded-full bg-[#F0A000]/10 blur-[100px]" />
 
           <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
-
             <AnimatedSection delay={0.1}>
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#008F8C]/20 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[2.5px] text-[#008F8C]">
                   <Sparkles size={14} />
-                  Experiences That Inspire
+                  {t('eventspage.hero.badge')}
                 </div>
 
                 <h1 className="mt-7 text-5xl leading-[1.12] tracking-tight text-[#173B3A] sm:text-6xl lg:text-7xl">
-                  Ideas.
-                  <span className="block text-[#008F8C]">Experiences.</span>
-                  <span className="block">Opportunities.</span>
+                  {t('eventspage.hero.titleLine1')}
+                  <span className="block text-[#008F8C]">
+                    {t('eventspage.hero.titleLine2')}
+                  </span>
+                  <span className="block">
+                    {t('eventspage.hero.titleLine3')}
+                  </span>
                 </h1>
 
                 <div className="mt-7 h-[3px] w-16 rounded-full bg-[#F0A000]" />
 
                 <p className="mt-7 max-w-xl text-[15px] leading-8 text-[#596563]">
-                  Every event is an opportunity to learn something new,
-                  meet inspiring people and turn ideas into meaningful
-                  experiences. Discover what's happening at IYC.
+                  {t('eventspage.hero.description')}
                 </p>
 
                 <a
                   href="#upcoming"
                   className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#008F8C] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-[#008F8C]/20 transition hover:-translate-y-1 hover:bg-[#173B3A]"
                 >
-                  Explore Events <ArrowRight size={17} />
+                  {t('eventspage.hero.action')} <ArrowRight size={17} />
                 </a>
               </div>
             </AnimatedSection>
@@ -237,41 +273,43 @@ function Events() {
                       <CalendarDays size={38} />
                     </div>
                     <p className="mt-7 text-xs font-bold uppercase tracking-[3px] text-[#008F8C]">
-                      Ignite Youth Community
+                      {t('eventspage.hero.brand')}
                     </p>
                     <h2 className="mt-3 text-3xl text-[#173B3A]">
-                      Make Every
-                      <span className="block text-[#D18B00]">Moment Count.</span>
+                      {t('eventspage.hero.momentLine1')}
+                      <span className="block text-[#D18B00]">
+                        {t('eventspage.hero.momentLine2')}
+                      </span>
                     </h2>
                     <p className="mt-4 text-sm text-[#596563]">
-                      Learn together. Grow together.
+                      {t('eventspage.hero.tagline')}
                     </p>
                   </div>
                 </div>
               </div>
             </AnimatedSection>
-
           </div>
         </section>
 
         {/* UPCOMING EVENTS */}
         <section id="upcoming" className="scroll-mt-24 bg-white px-6 py-20">
           <div className="mx-auto max-w-7xl">
-
             <AnimatedSection>
-              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div className="mt-12 grid w-full min-w-0 grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[3px] text-[#008F8C]">
-                    What's Happening
+                    {t('eventspage.upcoming.eyebrow')}
                   </p>
                   <h2 className="mt-4 text-4xl tracking-tight text-[#173B3A] md:text-5xl">
-                    Upcoming <span className="text-[#008F8C]">Events.</span>
+                    {t('eventspage.upcoming.titleLine1')}{' '}
+                    <span className="text-[#008F8C]">
+                      {t('eventspage.upcoming.titleLine2')}
+                    </span>
                   </h2>
                 </div>
 
                 <p className="max-w-md text-sm leading-7 text-[#596563]">
-                  Explore upcoming opportunities to participate,
-                  connect, learn and make a difference.
+                  {t('eventspage.upcoming.description')}
                 </p>
               </div>
             </AnimatedSection>
@@ -279,16 +317,20 @@ function Events() {
             {loading ? (
               <div className="mt-12 rounded-3xl bg-[#F7F8F5] px-6 py-16 text-center">
                 <RefreshCw size={30} className="mx-auto animate-spin text-[#008F8C]" />
-                <p className="mt-5 text-sm text-[#596563]">Loading events...</p>
+                <p className="mt-5 text-sm text-[#596563]">
+                  {t('eventspage.states.loading')}
+                </p>
               </div>
             ) : error ? (
               <div className="mt-12 rounded-3xl bg-[#FFF3D9] px-6 py-12 text-center">
-                <p className="text-sm text-[#9B6900]">{error}</p>
+                <p className="text-sm text-[#9B6900]">
+                  {t('eventspage.states.error')}
+                </p>
                 <button
                   onClick={loadEvents}
                   className="mt-5 cursor-pointer rounded-full bg-[#008F8C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#173B3A]"
                 >
-                  Try Again
+                  {t('eventspage.states.retry')}
                 </button>
               </div>
             ) : upcomingEvents.length === 0 ? (
@@ -298,18 +340,16 @@ function Events() {
                     <CalendarDays size={30} />
                   </div>
                   <h3 className="mt-6 text-2xl text-[#173B3A]">
-                    Exciting Events Coming Soon!
+                    {t('eventspage.upcoming.emptyTitle')}
                   </h3>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#596563]">
-                    We're preparing meaningful experiences and
-                    opportunities for our community. Stay connected
-                    for upcoming announcements.
+                    {t('eventspage.upcoming.emptyDescription')}
                   </p>
                   <a
                     href="/membership"
                     className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#008F8C] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#173B3A]"
                   >
-                    Join Our Community <ArrowRight size={15} />
+                    {t('eventspage.upcoming.emptyAction')} <ArrowRight size={15} />
                   </a>
                 </div>
               </AnimatedSection>
@@ -324,35 +364,35 @@ function Events() {
                 ))}
               </div>
             )}
-
           </div>
         </section>
 
         {/* PAST EVENTS */}
         <section id="past-events" className="px-6 py-20">
           <div className="mx-auto max-w-7xl">
-
             <AnimatedSection>
-              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div className="mt-12 grid w-full min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[3px] text-[#D18B00]">
-                    Moments That Matter
+                    {t('eventspage.past.eyebrow')}
                   </p>
                   <h2 className="mt-4 text-4xl tracking-tight text-[#173B3A] md:text-5xl">
-                    Past <span className="text-[#D18B00]">Events.</span>
+                    {t('eventspage.past.titleLine1')}{' '}
+                    <span className="text-[#D18B00]">
+                      {t('eventspage.past.titleLine2')}
+                    </span>
                   </h2>
                 </div>
 
                 <p className="max-w-md text-sm leading-7 text-[#596563]">
-                  A collection of our programmes, activities,
-                  achievements and memorable moments.
+                  {t('eventspage.past.description')}
                 </p>
               </div>
             </AnimatedSection>
 
             {loading ? (
               <div className="mt-12 rounded-3xl bg-white px-6 py-16 text-center text-sm text-[#596563]">
-                Loading past events...
+                {t('eventspage.past.loading')}
               </div>
             ) : pastEvents.length === 0 ? (
               <AnimatedSection>
@@ -361,11 +401,10 @@ function Events() {
                     <Images size={30} />
                   </div>
                   <h3 className="mt-6 text-2xl text-[#173B3A]">
-                    Our Journey in Pictures
+                    {t('eventspage.past.emptyTitle')}
                   </h3>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#596563]">
-                    Photographs, highlights and stories from our
-                    previous events will appear here.
+                    {t('eventspage.past.emptyDescription')}
                   </p>
                 </div>
               </AnimatedSection>
@@ -381,7 +420,6 @@ function Events() {
                 ))}
               </div>
             )}
-
           </div>
         </section>
 
@@ -396,29 +434,30 @@ function Events() {
               </div>
 
               <p className="mt-6 text-[10px] font-bold uppercase tracking-[3px] text-[#F0A000]">
-                Be Part of the Experience
+                {t('eventspage.cta.eyebrow')}
               </p>
               <h2 className="mt-5 text-4xl leading-tight md:text-5xl">
-                Don't Just Watch.
-                <span className="block text-[#F0A000]">Be Part of It.</span>
+                {t('eventspage.cta.titleLine1')}
+                <span className="block text-[#F0A000]">
+                  {t('eventspage.cta.titleLine2')}
+                </span>
               </h2>
               <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-white/65">
-                Become a part of IYC and discover opportunities
-                to learn, connect, lead and contribute.
+                {t('eventspage.cta.description')}
               </p>
 
               <a
                 href="/membership"
                 className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#F0A000] px-8 py-4 text-sm font-bold text-[#173B3A] transition hover:-translate-y-1 hover:bg-white"
               >
-                Join Ignite Youth Community <ArrowRight size={17} />
+                {t('eventspage.cta.action')} <ArrowRight size={17} />
               </a>
             </div>
           </AnimatedSection>
         </section>
       </main>
 
-              <Footer />
+      <Footer />
     </div>
   )
 }
