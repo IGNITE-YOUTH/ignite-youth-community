@@ -12,6 +12,8 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 
+const isAdminApp = import.meta.env.VITE_ADMIN_APP === 'true'
+
 function AdminLogin() {
   const navigate = useNavigate()
 
@@ -19,50 +21,58 @@ function AdminLogin() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
 
-async function handleLogin(e: React.FormEvent) {
-  e.preventDefault()
+  async function handleLogin(e: React.FormEvent) {
+    e.preventDefault()
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  })
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    })
 
-  if (error) {
-    alert(error.message)
-    return
+    if (error) {
+      alert(error.message)
+      return
+    }
+
+    const { data: admin, error: adminError } = await supabase
+      .from('admin_users')
+      .select('user_id')
+      .eq('user_id', data.user.id)
+      .maybeSingle()
+
+    if (adminError || !admin) {
+      await supabase.auth.signOut()
+      alert('You are not authorised to access the IYC Admin Portal.')
+      return
+    }
+
+    navigate('/admin/dashboard')
   }
-
-  const { data: admin, error: adminError } = await supabase
-    .from('admin_users')
-    .select('user_id')
-    .eq('user_id', data.user.id)
-    .maybeSingle()
-
-  if (adminError || !admin) {
-    await supabase.auth.signOut()
-    alert('You are not authorised to access the IYC Admin Portal.')
-    return
-  }
-
-  navigate('/admin/dashboard')
-}
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F7F8F5] px-5 py-12">
-
       <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#008F8C]/10 blur-[100px]" />
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#F0A000]/10 blur-[100px]" />
 
       <div className="relative w-full max-w-md">
-
         <div className="mb-8 text-center">
-          <a href="/" className="inline-flex items-center justify-center">
-            <img
-              src="/images/iyc-logo.webp"
-              alt="IYC Logo"
-              className="h-20 w-20 object-contain"
-            />
-          </a>
+          {isAdminApp ? (
+            <div className="inline-flex items-center justify-center">
+              <img
+                src="/images/iyc-logo.webp"
+                alt="IYC Logo"
+                className="h-20 w-20 object-contain"
+              />
+            </div>
+          ) : (
+            <a href="/" className="inline-flex items-center justify-center">
+              <img
+                src="/images/iyc-logo.webp"
+                alt="IYC Logo"
+                className="h-20 w-20 object-contain"
+              />
+            </a>
+          )}
 
           <p className="mt-4 text-[10px] font-bold uppercase tracking-[3px] text-[#008F8C]">
             Ignite Youth Community
@@ -78,7 +88,6 @@ async function handleLogin(e: React.FormEvent) {
         </div>
 
         <div className="rounded-[2rem] border border-white bg-white p-7 shadow-[0_25px_70px_rgba(23,59,58,0.10)] sm:p-9">
-
           <div className="mb-8 flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E5F3EF] text-[#008F8C]">
               <ShieldCheck size={24} />
@@ -95,7 +104,6 @@ async function handleLogin(e: React.FormEvent) {
           </div>
 
           <form onSubmit={handleLogin} className="space-y-5">
-
             <div>
               <label className="mb-2 block text-xs font-bold text-[#173B3A]">
                 Email Address
@@ -150,7 +158,6 @@ async function handleLogin(e: React.FormEvent) {
               Sign In
               <ArrowRight size={17} className="transition group-hover:translate-x-1" />
             </button>
-
           </form>
 
           <div className="mt-7 flex items-center justify-center gap-2 border-t border-[#173B3A]/10 pt-6">
@@ -161,14 +168,15 @@ async function handleLogin(e: React.FormEvent) {
           </div>
         </div>
 
-        <a
-          href="/"
-          className="mt-7 flex items-center justify-center gap-2 text-xs font-semibold text-[#596563] transition hover:text-[#008F8C]"
-        >
-          <Flame size={14} />
-          Back to Ignite Youth Community
-        </a>
-
+        {!isAdminApp && (
+          <a
+            href="/"
+            className="mt-7 flex items-center justify-center gap-2 text-xs font-semibold text-[#596563] transition hover:text-[#008F8C]"
+          >
+            <Flame size={14} />
+            Back to Ignite Youth Community
+          </a>
+        )}
       </div>
     </div>
   )

@@ -1,37 +1,48 @@
-{
-  "name": "iyc-website",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
-    "@tailwindcss/vite": "^4.3.5",
-    "framer-motion": "^15.0.2",
-    "lucide-react": "^1.89.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-icons": "^5.7.0",
-    "react-router-dom": "^7.18.7",
-    "tailwindcss": "^4.3.5"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "eslint": "^10.15.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
-    "globals": "^17.14.0",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.73.0",
-    "vite": "^8.4.0"
-  }
+﻿{
+    "name":  "iyc-website",
+    "private":  true,
+    "version":  "0.0.0",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "tsc -b \u0026\u0026 vite build",
+                    "lint":  "eslint .",
+                    "preview":  "npm run build \u0026\u0026 wrangler dev",
+                    "deploy":  "npm run build \u0026\u0026 wrangler deploy",
+                    "build:admin":  "tsc -b \u0026\u0026 vite build --config vite.admin.config.ts \u0026\u0026 node rename-admin-entry.mjs"
+                },
+    "dependencies":  {
+                         "@capacitor/android":  "^9.2.1",
+                         "@capacitor/core":  "^9.2.1",
+                         "@supabase/supabase-js":  "^2.120.0",
+                         "@tailwindcss/vite":  "^4.3.5",
+                         "framer-motion":  "^15.0.2",
+                         "i18next":  "^27.2.12",
+                         "i18next-browser-languagedetector":  "^8.3.1",
+                         "lucide-react":  "^1.89.0",
+                         "react":  "^19.3.1",
+                         "react-dom":  "^19.3.1",
+                         "react-i18next":  "^18.0.3",
+                         "react-icons":  "^5.7.0",
+                         "react-router-dom":  "^7.18.7",
+                         "tailwindcss":  "^4.3.5"
+                     },
+    "devDependencies":  {
+                            "@capacitor/cli":  "^9.2.1",
+                            "@cloudflare/vite-plugin":  "^1.72.1",
+                            "@eslint/js":  "^10.0.1",
+                            "@types/node":  "^26.6.12",
+                            "@types/react":  "^19.3.0",
+                            "@types/react-dom":  "^19.3.0",
+                            "@vitejs/plugin-react":  "^6.3.0",
+                            "eslint":  "^10.15.0",
+                            "eslint-plugin-react-hooks":  "^7.1.1",
+                            "eslint-plugin-react-refresh":  "^0.5.8",
+                            "globals":  "^17.14.0",
+                            "tsx":  "^4.23.16",
+                            "typescript":  "~6.0.3",
+                            "typescript-eslint":  "^8.73.0",
+                            "vite":  "^8.4.0",
+                            "wrangler":  "^4.173.1"
+                        }
 }

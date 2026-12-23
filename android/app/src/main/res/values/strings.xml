@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ignite Youth Admin</string>
+    <string name="title_activity_main">Ignite Youth Admin</string>
+    <string name="package_name">org.igniteyouth.admin</string>
+    <string name="custom_url_scheme">org.igniteyouth.admin</string>
+</resources>
