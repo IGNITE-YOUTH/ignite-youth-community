@@ -1,5 +1,4 @@
 ﻿import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { LoadingProvider } from './context/LoadingContext'
 
 import AdminLogin from './pages/admin/AdminLogin'
 import AdminDashboard from './pages/admin/AdminDashboard'
@@ -36,9 +35,7 @@ function AdminRoutes() {
 export default function AdminApp() {
   return (
     <HashRouter>
-      <LoadingProvider>
-        <AdminRoutes />
-      </LoadingProvider>
+      <AdminRoutes />
     </HashRouter>
   )
 }
