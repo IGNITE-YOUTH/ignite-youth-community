@@ -69,6 +69,12 @@ jobs:
       - name: Synchronize Capacitor
         run: npx cap sync android
 
+      - name: Diagnose AndroidX dependencies
+        working-directory: android
+        run: |
+          ./gradlew --no-daemon :app:dependencyInsight --dependency androidx.core:core-ktx --configuration debugRuntimeClasspath
+          ./gradlew --no-daemon :app:dependencyInsight --dependency androidx.core:core --configuration debugRuntimeClasspath
+
       - name: Build debug APK
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
