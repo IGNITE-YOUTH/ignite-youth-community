@@ -16,7 +16,9 @@ const LoadingContext = createContext<LoadingContextType | null>(null)
 
 export function LoadingProvider({ children }: { children: React.ReactNode }) {
   const [dataLoading, setDataLoading] = useState(false)
-  const [navigationLoading, setNavigationLoading] = useState(true)
+  const [navigationLoading, setNavigationLoading] = useState(
+  import.meta.env.VITE_ADMIN_APP !== 'true',
+)
   const [visible, setVisible] = useState(true)
 
   const loading = dataLoading || navigationLoading
